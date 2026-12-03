@@ -12,8 +12,8 @@ Il sito pubblico di Scarparo Renzo srl, `scarparorenzo.it`. È fatto solo di pag
   - `CNAME`: il dominio, da non toccare.
 
 ## Dove sta
-- Progetto GitHub: `coffee-james/scarparorenzo.it` (pubblico), branch `main`, pubblicato da `/docs`.
-- Il DNS del dominio è su Register.it. I record del sito sono A `@` verso i 4 IP di GitHub Pages (185.199.108-111.153) e CNAME `www` verso `coffee-james.github.io`. I record della posta (MX, TXT/SPF) **non si toccano**.
+- Progetto GitHub: `scarparorenzo/scarparorenzo.it` (pubblico, organizzazione aziendale `scarparorenzo` dal 03/12/2026), branch `main`, pubblicato da `/docs`.
+- Il DNS del dominio è su Register.it. I record del sito sono A `@` verso i 4 IP di GitHub Pages (185.199.108-111.153) e CNAME `www` verso `scarparorenzo.github.io`. I record della posta (MX, TXT/SPF) **non si toccano**.
 - Fino al 03/12/2026 il dominio puntava a un vecchio sito Wix non più attivo (risposta 404).
 
 ## Regole
