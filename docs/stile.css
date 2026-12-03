@@ -1,0 +1,104 @@
+/* Scarparo Renzo srl — stile del sito. Colori dal design system (20 Scarparo/23 IT/design-system-scarparo). */
+:root {
+  --blu-notte: #034b92;
+  --blu: #3262ad;
+  --azzurro: #1591bf;
+  --lilla: #d1d8ea;
+  --ink: #16202e;
+  --muted: #4f5b6d;
+  --bg: #f4f6fa;
+  --panel: #ffffff;
+  --line: #d1d8ea;
+  --focus: #1591bf;
+  --wa: #1f8f4e;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow: 0 1px 2px rgba(3, 40, 80, .06), 0 4px 14px rgba(3, 40, 80, .07);
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+a { color: var(--blu-notte); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+/* Fascia di marca con l'onda, come sull'adesivo */
+.fascia { background: var(--blu-notte); color: #fff; }
+.fascia .wrap { display: flex; align-items: center; gap: 16px; padding-top: 28px; padding-bottom: 6px; }
+.fascia img { width: 84px; height: 84px; flex: none; }
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--lilla);
+}
+.fascia h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+.fascia .sotto { margin: 4px 0 0; color: var(--lilla); font-size: 15px; }
+.onda { display: block; width: 100%; height: 40px; margin-top: -1px; }
+
+main.wrap { padding-bottom: 32px; }
+
+/* Chiamata: l'azione principale */
+.chiama {
+  display: block; text-decoration: none; color: #fff;
+  background: var(--blu-notte);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px 20px;
+  margin-top: 4px;
+  box-shadow: var(--shadow);
+}
+.chiama:active { background: #023c75; }
+.chiama .eti { display: flex; align-items: center; gap: 8px; color: var(--lilla); font-size: 15px; font-weight: 600; }
+.chiama .eti svg { width: 20px; height: 20px; }
+.chiama .num {
+  display: block; margin-top: 2px;
+  font-size: clamp(36px, 11vw, 48px); font-weight: 700; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.chiama .num span { color: var(--lilla); font-weight: 600; }
+.orari { margin: 10px 4px 0; color: var(--muted); font-size: 14px; }
+
+/* Elenco delle altre azioni */
+.azioni { list-style: none; margin: 24px 0 0; padding: 0; background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
+.azioni li + li { border-top: 1px solid var(--line); }
+.azioni a {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 16px; min-height: 64px;
+  text-decoration: none; color: var(--ink);
+}
+.azioni a:active { background: #eef2f9; }
+.ico {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #e8eef8; color: var(--blu-notte);
+}
+.ico svg { width: 22px; height: 22px; }
+.ico.wa { background: #e3f3ea; color: var(--wa); }
+.testo { flex: 1; min-width: 0; }
+.testo b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.testo small { display: block; color: var(--muted); font-size: 14px; }
+.freccia { flex: none; width: 18px; height: 18px; color: #9aa6b8; }
+
+h2 { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blu); margin: 32px 4px 10px; }
+
+.scheda { background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 18px 20px; }
+.scheda p { margin: 0; }
+.scheda p + p { margin-top: 8px; }
+
+.servizi { display: grid; gap: 12px; }
+.servizi a { text-decoration: none; color: inherit; }
+.servizi .scheda { display: flex; align-items: center; gap: 14px; }
+.servizi .scheda b { display: block; font-size: 18px; color: var(--blu-notte); }
+.servizi .scheda small { display: block; color: var(--muted); font-size: 14px; }
+
+footer { color: var(--muted); font-size: 13px; line-height: 1.6; padding: 8px 0 40px; }
+footer p { margin: 0; }
