@@ -11,6 +11,11 @@ Il sito pubblico di Scarparo Renzo srl, `scarparorenzo.it`. È fatto solo di pag
   - `404.html`: la pagina che si vede per un indirizzo sbagliato.
   - `CNAME`: il dominio, da non toccare.
 
+## Dove sta
+- Progetto GitHub: `coffee-james/scarparorenzo.it` (pubblico), branch `main`, pubblicato da `/docs`.
+- Il DNS del dominio è su Register.it. I record del sito sono A `@` verso i 4 IP di GitHub Pages (185.199.108-111.153) e CNAME `www` verso `coffee-james.github.io`. I record della posta (MX, TXT/SPF) **non si toccano**.
+- Fino al 03/12/2026 il dominio puntava a un vecchio sito Wix non più attivo (risposta 404).
+
 ## Regole
 1. **Il progetto è pubblico.** Qui vanno solo cose da sito: niente dati dei clienti, niente documenti interni, password o chiavi.
 2. **Ogni modifica si guarda in anteprima prima di pubblicarla.** Nel browser integrato si avvia il server `sito` di `.claude/launch.json`.
