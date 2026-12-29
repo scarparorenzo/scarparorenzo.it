@@ -14,6 +14,7 @@ Il sito pubblico di Scarparo Renzo srl, `scarparorenzo.it`. È fatto solo di pag
   - `zone.js`: la ricerca del comune e i moduli WhatsApp.
   - `statistiche.js`: statistiche Umami e banner dei cookie in forma standard (X, Rifiuta, Accetta, cookie policy): il sito si collega a Umami solo dopo "Accetta". La scelta vale 6 mesi e si cambia da "Preferenze cookie" nel piede. Chi tocca questo file ricontrolla anche la pagina privacy.
   - `google34a9796aef7f2361.html`: prova a Google Search Console che il sito è nostro. Non si cancella.
+  - `openai-business-profile-….html`: prova a ChatGPT Business Hub che il sito è nostro (dal 29/12/2026). Non si cancella.
   - `sito.js`: apre e chiude il menu sul telefono.
   - `privacy/index.html`: l'informativa privacy del sito (da far controllare a chi segue la privacy dell'azienda).
   - `robots.txt` e `sitemap.xml`: dicono a Google quali pagine ci sono.
