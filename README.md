@@ -12,7 +12,7 @@ Il sito pubblico di Scarparo Renzo srl, `scarparorenzo.it`. È fatto solo di pag
   - `manutenzione-caldaia/`, `climatizzatori/`, `riparazione-elettrodomestici/`: una pagina per servizio (dal 29/12/2026), con un modulo che prepara il messaggio WhatsApp. Il sito non riceve e non salva niente.
   - `zone-coperte/`: ricerca del comune e mappa. Mappa, elenchi e `comuni.js` si rigenerano con `python strumenti/genera-zone.py` quando cambia il CSV in `20 Scarparo/25 Google maps/Zone coperte/`: non si correggono a mano.
   - `zone.js`: la ricerca del comune e i moduli WhatsApp.
-  - `statistiche.js`: statistiche Umami, spente finché `CODICE` è vuoto. Quando si accendono va cambiata anche la pagina privacy (il testo è già pronto in un commento).
+  - `statistiche.js`: statistiche Umami e banner dei cookie in forma standard (X, Rifiuta, Accetta, cookie policy): il sito si collega a Umami solo dopo "Accetta". La scelta vale 6 mesi e si cambia da "Preferenze cookie" nel piede. Chi tocca questo file ricontrolla anche la pagina privacy.
   - `google34a9796aef7f2361.html`: prova a Google Search Console che il sito è nostro. Non si cancella.
   - `sito.js`: apre e chiude il menu sul telefono.
   - `privacy/index.html`: l'informativa privacy del sito (da far controllare a chi segue la privacy dell'azienda).
@@ -32,6 +32,6 @@ Il sito pubblico di Scarparo Renzo srl, `scarparorenzo.it`. È fatto solo di pag
 1. **Il progetto è pubblico.** Qui vanno solo cose da sito: niente dati dei clienti, niente documenti interni, password o chiavi.
 2. **Ogni modifica si guarda in anteprima prima di pubblicarla.** Nel browser integrato si avvia il server `sito` di `.claude/launch.json`.
 3. **Si pubblica solo con l'ok di Giacomo**: `git add`, `git commit`, `git push` sul branch `main`. Dopo circa un minuto la modifica è online.
-4. **Nessun cookie e nessun servizio esterno caricato nella pagina**: niente Google Fonts, né mappe o video incorporati. Così non serve il banner dei cookie. L'unica eccezione prevista sono le statistiche Umami Cloud (piano gratuito, senza cookie), scelte al posto di Cloudflare Web Analytics perché contano anche i clic su telefono e WhatsApp.
+4. **Nessun cookie e nessun servizio esterno caricato nella pagina**: niente Google Fonts, né mappe o video incorporati. L'unica eccezione sono le statistiche Umami Cloud (piano gratuito, senza cookie), scelte al posto di Cloudflare Web Analytics perché contano anche i clic su telefono e WhatsApp. Partono solo con il consenso, perché "senza cookie" da solo non basta a escluderlo.
 5. Per numeri, orari e indirizzo la fonte è la memoria azienda. Se cambiano lì, vanno cambiati anche qui.
 6. **Voto Google in home:** numero e data si aggiornano a mano una volta al mese, insieme. Niente testi delle recensioni copiati e niente stelle.
