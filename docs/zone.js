@@ -105,11 +105,13 @@
       if (b) b.href = 'https://wa.me/393208379401' + (t === 'n' ? '' : '?text=' + encodeURIComponent('Buongiorno, scrivo da ' + nome + '. '));
       evidenzia(nome);
     };
+    var ultimo = ''; // lo stesso comune scritto e poi confermato con Invio si conta una volta sola
+    var contaComune = function (nome, zona) { if (nome !== ultimo) conta('Comune cercato', { comune: nome, zona: zona }); ultimo = nome; };
     var chiedi = function (testo, daUtente) {
       var r = trova(testo);
       if (r.nome) {
         campo.value = r.nome; mostra(r.nome);
-        if (daUtente) conta('Comune cercato', { comune: r.nome, zona: { e: 'tutto', c: 'solo caldaie', n: 'no' }[tipo[r.nome]] });
+        if (daUtente) contaComune(r.nome, { e: 'tutto', c: 'solo caldaie', n: 'no' }[tipo[r.nome]]);
         return;
       }
       esito.textContent = ''; esito.hidden = false; esito.className = 'esito esito--n'; evidenzia(null);
@@ -122,7 +124,7 @@
         esito.appendChild(crea('p', 'Questo comune non è nel nostro elenco', 'esito__titolo'));
         var aiuto = crea('p', 'Ricontrollate com\'è scritto o, se abitate in una frazione, mettete il nome del comune. Se avete un dubbio, chiamate lo '), tel = crea('a', '0381 71400');
         tel.href = 'tel:+39038171400'; aiuto.appendChild(tel); aiuto.appendChild(document.createTextNode('.')); esito.appendChild(aiuto);
-        if (daUtente) conta('Comune cercato', { comune: 'non in elenco', zona: 'no' });
+        if (daUtente) contaComune('non in elenco', 'no');
       }
     };
     cerca.addEventListener('submit', function (e) { e.preventDefault(); if (!campo.value.trim()) return campo.focus(); chiedi(campo.value, true); if (matchMedia('(pointer: coarse)').matches) campo.blur(); });

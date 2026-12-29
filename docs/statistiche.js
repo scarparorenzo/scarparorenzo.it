@@ -30,8 +30,12 @@ var CODICE = '411d452e-05e4-45c4-ba76-628eddd16f23';
     s.setAttribute('data-do-not-track', 'true');
     s.setAttribute('data-exclude-hash', 'true');     // dopo il # passa il comune cercato in home: non deve uscire da lì
     s.setAttribute('data-salt-rotation', 'daily');   // il codice del visitatore cambia ogni giorno
+    // Quello che succede mentre Umami si carica (es. il comune cercato dalla home) aspetta qui.
+    var attesa = [];
+    window.conta = function (nome, dati) { if (window.umami) window.umami.track(nome, dati); else if (attesa) attesa.push([nome, dati]); };
+    s.addEventListener('load', function () { var c = attesa || []; attesa = null; c.forEach(function (x) { window.conta(x[0], x[1]); }); });
+    s.addEventListener('error', function () { attesa = null; });
     document.head.appendChild(s);
-    window.conta = function (nome, dati) { if (window.umami) window.umami.track(nome, dati); };
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
