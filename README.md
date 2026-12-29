@@ -1,12 +1,19 @@
-# 27 Sito
+# 41 Sito
 
 Il sito pubblico di Scarparo Renzo srl, `scarparorenzo.it`. È fatto solo di pagine statiche, è pubblicato gratis su GitHub Pages e Claude lo modifica da qui.
 
 ## Cosa c'è
 - `docs/`: tutto quello che va online, che GitHub Pages pubblica così com'è.
-  - `index.html`: la pagina iniziale (provvisoria).
-  - `caldaia/index.html`: la pagina `scarparorenzo.it/caldaia`, dove porta il QR dell'adesivo sulle caldaie. **L'indirizzo non va mai cambiato**, perché è stampato sugli adesivi.
-  - `stile.css`: lo stile comune, con i colori del design system Scarparo.
+  - `index.html`: la pagina iniziale (vetrina dell'azienda).
+  - `qr/index.html`: la pagina `scarparorenzo.it/qr`, dove porta il QR dell'adesivo sulle caldaie: un elenco di link (chiamata, WhatsApp, manutenzione, cosa fare, mail, come arrivare). **L'indirizzo `/qr` non va mai cambiato**, perché va stampato sugli adesivi; i link dentro la pagina si possono cambiare quando serve.
+  - `caldaia/index.html`: la pagina `scarparorenzo.it/caldaia` sull'assistenza caldaie, dentro Climatizzazione (cosa fare se è ferma, manutenzione).
+  - `climatizzazione/`, `elettrodomestici/`, `storia/`, `contatti/`: le pagine del menu (dal 03/12/2026 il sito è a più pagine). Dal 29/12/2026 hanno foto vere, copie ridotte in `img/` con le targhe sfocate.
+  - `avviso.js`: avviso di chiusura in cima a ogni pagina (si cambiano solo le righe `AVVISI`: dal, al, testo). Si carica prima della testata, non va spostato in fondo.
+  - `sito.js`: apre e chiude il menu sul telefono.
+  - `privacy/index.html`: l'informativa privacy del sito (da far controllare a chi segue la privacy dell'azienda).
+  - `robots.txt` e `sitemap.xml`: dicono a Google quali pagine ci sono.
+  - `img/condivisione.png`: l'anteprima che compare quando il link viene condiviso (WhatsApp, Facebook).
+  - `sito.css`: lo stile del sito, con i colori del design system Scarparo. `qr.css`: quello della pagina `/qr/`, separato perché la pagina è approvata così.
   - `img/`: i loghi ridotti per il web.
   - `404.html`: la pagina che si vede per un indirizzo sbagliato.
   - `CNAME`: il dominio, da non toccare.
