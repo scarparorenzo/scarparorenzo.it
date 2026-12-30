@@ -12,7 +12,7 @@ Il sito pubblico di Scarparo Renzo srl, `scarparorenzo.it`. È fatto solo di pag
   - `statistiche.js`: statistiche Umami e banner dei cookie in forma standard (X, Rifiuta, Accetta, cookie policy): il sito si collega a Umami solo dopo "Accetta". La scelta vale 6 mesi e si cambia da "Preferenze cookie" nel piede. Chi tocca questo file ricontrolla anche la pagina privacy.
   - `google34a9796aef7f2361.html` e `openai-business-profile-….html`: provano a Google Search Console e a ChatGPT Business Hub che il sito è nostro. Non si cancellano.
   - `robots.txt` e `sitemap.xml`: dicono a Google quali pagine ci sono. `404.html`: la pagina per un indirizzo sbagliato.
-  - `img/`: icone e anteprima per i link condivisi (`condivisione.png`). `CNAME`: il dominio, da non toccare.
+  - `img/`: icone e anteprima per i link condivisi (`anteprima.jpg`, 1200x630, logo al centro perché WhatsApp in piccolo ritaglia il quadrato centrale; `condivisione.png` è quella vecchia). `CNAME`: il dominio, da non toccare.
 - `strumenti/` (solo in locale):
   - `componi.py`: scrive testata, menu, piede, titoli, descrizioni e dati strutturati di tutte le pagine. A mano si scrive solo dentro `<main>`. Se cambia un `.css` o un `.js` si alza `V` e si rilancia.
   - `genera-zone.py`: rifà mappe, elenchi e `comuni.js` quando cambia il CSV in `20 Scarparo/25 Google maps/Zone coperte/`; poi si lancia `componi.py`.
