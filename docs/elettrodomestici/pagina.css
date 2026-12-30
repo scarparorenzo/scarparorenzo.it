@@ -1,0 +1,119 @@
+/* Elettrodomestici. La base comune e' in ../base/stile.css */
+
+/* ---------- apertura: la lavanderia della home, con la lavatrice che fa un giro solo */
+.apertura{overflow:clip;padding-bottom:0}
+.apertura h1{font-size:calc(41*var(--u))}
+.apertura .dire>p{margin-top:14px;font-size:18px;line-height:1.4}
+.apertura .azioni{margin-top:22px}
+.apertura .rimando{margin-top:12px}
+.scena{position:relative;height:calc(346*var(--u));margin:20px calc(-1*var(--p)) 0}
+.scena::before{content:"";position:absolute;inset:auto 0 0;height:36px;background:linear-gradient(#0b4a8d,#033a74);opacity:.8;border-top:2px solid #3b82c4;border-radius:0 0 var(--r) var(--r)}
+.bucato{position:absolute;left:calc(12*var(--u));bottom:7px;height:calc(284*var(--u));width:auto}
+.fig{position:absolute;right:calc(18*var(--u));bottom:16px;height:calc(310*var(--u));aspect-ratio:600/850;container-type:inline-size}
+.fig img{position:absolute;max-width:none;height:auto}
+.fig .base{left:-21.667%;top:-7.059%;width:146.667%}
+.oblo{position:absolute;left:22%;top:36%;width:56%;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.oblo img{inset:0;width:100%}
+.oblo .h2o{left:-33.333%;top:63%;width:166.667%;transform:translateY(74%);transform-origin:50% 0}
+.prog{position:absolute;left:66.6%;top:6.82%;width:25.8%;height:6.82%;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:5.5cqw;font-weight:500;letter-spacing:-.02em;line-height:1}
+.prog svg{width:43%;fill:none;stroke:#8cc9ea;stroke-width:1.8}.prog path{fill:#8cc9ea;stroke:none}
+.mosso .cest{animation:cestello 11s .5s linear both}
+.mosso .p1{animation:panno1 11s .5s linear both}.mosso .p2{animation:panno2 11s .5s linear both}.mosso .p3{animation:panno3 11s .5s linear both}
+.mosso .h2o{animation:acqua 11s .5s linear both}
+.mosso .oblo img{will-change:transform}
+.fermo .oblo img{animation-play-state:paused!important}
+
+/* ---------- cosa vi serve: sei scorciatoie verso WhatsApp (stesse schede di riparazione-elettrodomestici/) */
+.cerca .intro{margin-top:14px;font-size:18px;line-height:1.42;max-width:34em}
+.scelte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px calc(8px - var(--p)) 0}
+.scelte :is(a,button){width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:12px 4px 11px;border:0;border-radius:20px;background:rgb(255 255 255/.42);color:var(--ink);font:700 14.5px/1.15 Jakarta,sans-serif;letter-spacing:-.03em;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+.scelte .ogg{height:86px;display:flex;align-items:flex-end;justify-content:center}
+.scelte img{width:auto;height:auto;max-height:86px;max-width:94px}
+.scelte b{min-height:2.3em;display:grid;place-items:center;font-weight:700}
+.scelte :is(a,button):hover{background:var(--w)}
+.cerca .azioni{margin-top:22px}
+@media(max-width:359px){.scelte a{font-size:13px}.scelte img{max-width:78px}}
+
+/* ---------- consegna */
+.consegna{overflow:clip;padding-bottom:0}
+.ritiro{margin-top:16px;font-size:21px;line-height:1.32;font-weight:600;letter-spacing:-.02em}
+.dove-si{margin-top:16px;font-size:18px;line-height:1.42}
+.dove-si .rimando{margin-top:8px}
+.strada{position:relative;margin:26px calc(-1*var(--p)) 0;height:calc(136*var(--u))}
+.strada::before{content:"";position:absolute;inset:auto 0 0;height:26px;background:#a9b8d8;border-radius:0 0 var(--r) var(--r)}
+.strada img{position:absolute;height:auto;max-width:none}
+.strada .furgone{right:calc(14*var(--u));bottom:10px;width:calc(248*var(--u))}
+.strada .lav{left:calc(16*var(--u));bottom:4px;width:calc(76*var(--u))}
+
+/* ---------- misure e negozio */
+.misure{overflow:clip;padding-bottom:0}
+.misure>p,.negozio p{margin-top:14px;font-size:18px;line-height:1.42}
+.vano{display:block;width:calc(100% + 2*var(--p));height:calc(318*var(--u));margin:22px calc(-1*var(--p)) 0;border-radius:0 0 var(--r) var(--r)}
+.negozio{overflow:clip;padding-bottom:0;border-bottom-right-radius:0}
+.negozio .rimando{margin-top:14px}
+.negozio .foto{position:relative;height:calc(270*var(--u));margin:24px calc(-1*var(--p)) 0}
+.negozio .foto img{object-position:50% 80%}
+
+/* ---------- riparazioni */
+.riparare p{margin-top:16px;font-size:18px;line-height:1.42}
+.riparare .rimando{margin-top:14px}
+
+@media(max-width:899px){
+  .fila{grid-template-columns:minmax(0,1fr)}.fila>*{grid-column:auto}
+}
+@media(min-width:600px){
+  .apertura h1{font-size:var(--t1)}
+  .apertura .dire{max-width:560px}
+  .apertura .dire>p,.misure>p,.negozio p,.riparare p,.dove-si{font-size:clamp(17px,1.5vw,21px)}
+  .scelte{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,.9vw,14px);margin:30px 0 0}
+  .scelte :is(a,button){padding:18px 6px 14px;font-size:clamp(14px,1.25vw,18px);border-radius:24px}
+  .scelte .ogg{height:clamp(96px,11vw,160px)}.scelte img{max-height:clamp(96px,11vw,160px);max-width:min(100%,11vw)}
+  .cerca .intro{font-size:clamp(17px,1.5vw,21px);margin-top:clamp(14px,1.5vw,22px)}.cerca .azioni{max-width:400px;margin-top:clamp(22px,2.4vw,34px)}
+  .scena{height:380px}.bucato{height:330px;left:12%}.fig{height:345px;right:10%}
+  .ritiro{font-size:clamp(22px,2.3vw,33px);line-height:1.25;letter-spacing:-.028em;max-width:21em}
+  .consegna h2{max-width:13em}
+  .strada{height:200px}.strada .furgone{width:min(420px,46vw);right:var(--p)}.strada .lav{width:128px;left:auto;right:calc(var(--p) + min(420px,46vw) + 22px)}
+  .strada::before{height:38px}.strada img{margin-bottom:6px}
+  .vano{height:auto;aspect-ratio:880/528}
+  .negozio .foto{height:380px}
+}
+@media(min-width:900px){
+  .apertura{height:clamp(570px,48vw,690px);padding-bottom:0}
+  .apertura .dire{width:calc(50% - 10px);max-width:none}
+  .apertura .dire>p{margin-top:clamp(16px,1.8vw,26px);max-width:23em}
+  .apertura .azioni{margin-top:clamp(20px,2.2vw,32px);max-width:400px}
+  .apertura h1{font-size:clamp(40px,4.7vw,68px)}
+  .scena{position:absolute;inset:0;margin:0;height:auto;z-index:-1}
+  .scena::before{height:11%}
+  .fig{height:77%;bottom:6%;right:clamp(28px,4.5vw,70px)}
+  .bucato{display:none;height:58%;left:auto;right:calc(clamp(28px,4.5vw,70px) + clamp(330px,29vw,420px));bottom:3%}
+
+  .consegna{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);padding-bottom:0}
+  .consegna h2{font-size:clamp(34px,4vw,58px)}
+  .consegna h2{grid-row:1/3}
+  .ritiro{margin:0;align-self:start}
+  .dove-si{margin-top:clamp(12px,1.4vw,20px);max-width:25em}
+  .strada{grid-column:1/3;height:clamp(170px,16.5vw,250px);margin-top:clamp(6px,1vw,16px)}
+  .strada .furgone{right:auto;left:calc(50% + clamp(12px,2vw,32px));width:min(35vw,520px)}
+  .strada .lav{right:calc(50% + 4px);width:min(11.4vw,170px)}
+
+  .misure,.negozio{display:flex;flex-direction:column}
+  .misure h2,.negozio h2{font-size:clamp(32px,3.7vw,54px)}
+  .misure>p{max-width:28em;margin-top:clamp(14px,1.5vw,22px)}
+  .vano{margin-top:auto;flex:none}
+  .misure>p{margin-bottom:26px}
+  .negozio>div{margin-top:clamp(14px,1.5vw,22px)}
+  .negozio .foto{flex:1 1 260px;height:auto;min-height:260px;margin-top:clamp(24px,2.6vw,38px)}.negozio .foto img{position:absolute;inset:0}
+  .negozio p:first-child{font-size:clamp(22px,2.2vw,32px);line-height:1.22;font-weight:600;letter-spacing:-.028em}
+
+  .riparare{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(24px,5vw,80px);align-items:end}
+  .riparare h2{font-size:clamp(34px,4vw,58px)}.riparare p{margin:0}
+}
+@media(min-width:1180px){.bucato{display:block}}
+
+/* movimenti calcolati, copiati da base/home.css */
+@keyframes cestello{0%{transform:rotate(0deg)}1.4%{transform:rotate(0deg)}2.8%{transform:rotate(0deg)}4.2%{transform:rotate(0.2deg)}5.6%{transform:rotate(1.2deg)}6.9%{transform:rotate(3.8deg)}8.3%{transform:rotate(8.7deg)}9.7%{transform:rotate(16.2deg)}11.1%{transform:rotate(26.7deg)}12.5%{transform:rotate(40.4deg)}13.9%{transform:rotate(57.5deg)}15.3%{transform:rotate(77.8deg)}16.7%{transform:rotate(101.3deg)}18.1%{transform:rotate(127.6deg)}19.4%{transform:rotate(156.3deg)}20.8%{transform:rotate(186.9deg)}22.2%{transform:rotate(218.7deg)}23.6%{transform:rotate(250.8deg)}25%{transform:rotate(283deg)}26.4%{transform:rotate(315.2deg)}27.8%{transform:rotate(347.4deg)}29.2%{transform:rotate(379.6deg)}30.6%{transform:rotate(411.8deg)}31.9%{transform:rotate(444deg)}33.3%{transform:rotate(476.2deg)}34.7%{transform:rotate(508.3deg)}36.1%{transform:rotate(540.5deg)}37.5%{transform:rotate(572.7deg)}38.9%{transform:rotate(604.9deg)}40.3%{transform:rotate(637.1deg)}41.7%{transform:rotate(669.3deg)}43.1%{transform:rotate(701.5deg)}44.4%{transform:rotate(733.7deg)}45.8%{transform:rotate(765.8deg)}47.2%{transform:rotate(798deg)}48.6%{transform:rotate(830.2deg)}50%{transform:rotate(862.4deg)}51.4%{transform:rotate(894.6deg)}52.8%{transform:rotate(926.8deg)}54.2%{transform:rotate(959deg)}55.6%{transform:rotate(991.2deg)}56.9%{transform:rotate(1023.4deg)}58.3%{transform:rotate(1055.5deg)}59.7%{transform:rotate(1087.7deg)}61.1%{transform:rotate(1119.9deg)}62.5%{transform:rotate(1151.8deg)}63.9%{transform:rotate(1183.1deg)}65.3%{transform:rotate(1213.4deg)}66.7%{transform:rotate(1242.4deg)}68.1%{transform:rotate(1269.9deg)}69.4%{transform:rotate(1295.6deg)}70.8%{transform:rotate(1319.3deg)}72.2%{transform:rotate(1340.9deg)}73.6%{transform:rotate(1360.3deg)}75%{transform:rotate(1377.4deg)}76.4%{transform:rotate(1392.2deg)}77.8%{transform:rotate(1404.7deg)}79.2%{transform:rotate(1415.1deg)}80.6%{transform:rotate(1423.3deg)}81.9%{transform:rotate(1429.7deg)}83.3%{transform:rotate(1434.2deg)}84.7%{transform:rotate(1437.2deg)}86.1%{transform:rotate(1439deg)}87.5%{transform:rotate(1439.8deg)}88.9%{transform:rotate(1440deg)}90.3%{transform:rotate(1440deg)}91.7%{transform:rotate(1440deg)}93.1%{transform:rotate(1440deg)}94.4%{transform:rotate(1440deg)}95.8%{transform:rotate(1440deg)}97.2%{transform:rotate(1440deg)}98.6%{transform:rotate(1440deg)}100%{transform:rotate(1440deg)}}
+@keyframes panno1{0%{transform:rotate(0deg)}1.4%{transform:rotate(0deg)}2.8%{transform:rotate(0deg)}4.2%{transform:rotate(0deg)}5.6%{transform:rotate(0.3deg)}6.9%{transform:rotate(1.4deg)}8.3%{transform:rotate(3.5deg)}9.7%{transform:rotate(6.9deg)}11.1%{transform:rotate(11.5deg)}12.5%{transform:rotate(17.2deg)}13.9%{transform:rotate(23.9deg)}15.3%{transform:rotate(31.2deg)}16.7%{transform:rotate(39deg)}18.1%{transform:rotate(47.2deg)}19.4%{transform:rotate(55.3deg)}20.8%{transform:rotate(54.2deg)}22.2%{transform:rotate(40.9deg)}23.6%{transform:rotate(20.9deg)}25%{transform:rotate(10.5deg)}26.4%{transform:rotate(20.1deg)}27.8%{transform:rotate(36.3deg)}29.2%{transform:rotate(52.1deg)}30.6%{transform:rotate(60.3deg)}31.9%{transform:rotate(53.4deg)}33.3%{transform:rotate(35.8deg)}34.7%{transform:rotate(14.1deg)}36.1%{transform:rotate(11.5deg)}37.5%{transform:rotate(24.4deg)}38.9%{transform:rotate(41.1deg)}40.3%{transform:rotate(56.2deg)}41.7%{transform:rotate(59.8deg)}43.1%{transform:rotate(49.3deg)}44.4%{transform:rotate(29.6deg)}45.8%{transform:rotate(10.7deg)}47.2%{transform:rotate(14.1deg)}48.6%{transform:rotate(29deg)}50%{transform:rotate(45.6deg)}51.4%{transform:rotate(58.9deg)}52.8%{transform:rotate(58.1deg)}54.2%{transform:rotate(44.4deg)}55.6%{transform:rotate(23.3deg)}56.9%{transform:rotate(9.7deg)}58.3%{transform:rotate(17.8deg)}59.7%{transform:rotate(33.8deg)}61.1%{transform:rotate(50deg)}62.5%{transform:rotate(60.2deg)}63.9%{transform:rotate(55.2deg)}65.3%{transform:rotate(38.7deg)}66.7%{transform:rotate(16.7deg)}68.1%{transform:rotate(9.1deg)}69.4%{transform:rotate(17.5deg)}70.8%{transform:rotate(29.9deg)}72.2%{transform:rotate(40.2deg)}73.6%{transform:rotate(46.7deg)}75%{transform:rotate(49.4deg)}76.4%{transform:rotate(48.8deg)}77.8%{transform:rotate(45.8deg)}79.2%{transform:rotate(41deg)}80.6%{transform:rotate(35.3deg)}81.9%{transform:rotate(29deg)}83.3%{transform:rotate(22.9deg)}84.7%{transform:rotate(17.2deg)}86.1%{transform:rotate(12.2deg)}87.5%{transform:rotate(8deg)}88.9%{transform:rotate(4.7deg)}90.3%{transform:rotate(2.3deg)}91.7%{transform:rotate(0.8deg)}93.1%{transform:rotate(0deg)}94.4%{transform:rotate(-0.3deg)}95.8%{transform:rotate(-0.3deg)}97.2%{transform:rotate(-0.2deg)}98.6%{transform:rotate(-0.1deg)}100%{transform:rotate(0deg)}}
+@keyframes panno2{0%{transform:rotate(0deg)}1.4%{transform:rotate(0deg)}2.8%{transform:rotate(0deg)}4.2%{transform:rotate(0deg)}5.6%{transform:rotate(0.4deg)}6.9%{transform:rotate(1.6deg)}8.3%{transform:rotate(3.9deg)}9.7%{transform:rotate(7.5deg)}11.1%{transform:rotate(12.4deg)}12.5%{transform:rotate(18.5deg)}13.9%{transform:rotate(25.5deg)}15.3%{transform:rotate(33.3deg)}16.7%{transform:rotate(41.6deg)}18.1%{transform:rotate(50.3deg)}19.4%{transform:rotate(59.3deg)}20.8%{transform:rotate(68.4deg)}22.2%{transform:rotate(73.2deg)}23.6%{transform:rotate(60.8deg)}25%{transform:rotate(35.7deg)}26.4%{transform:rotate(8.4deg)}27.8%{transform:rotate(9.3deg)}29.2%{transform:rotate(26.3deg)}30.6%{transform:rotate(45.2deg)}31.9%{transform:rotate(61.2deg)}33.3%{transform:rotate(73.5deg)}34.7%{transform:rotate(71.1deg)}36.1%{transform:rotate(52.3deg)}37.5%{transform:rotate(23.9deg)}38.9%{transform:rotate(5.1deg)}40.3%{transform:rotate(15.1deg)}41.7%{transform:rotate(34deg)}43.1%{transform:rotate(51.9deg)}44.4%{transform:rotate(66.6deg)}45.8%{transform:rotate(74.9deg)}47.2%{transform:rotate(65.4deg)}48.6%{transform:rotate(41.7deg)}50%{transform:rotate(12.3deg)}51.4%{transform:rotate(6.9deg)}52.8%{transform:rotate(22.3deg)}54.2%{transform:rotate(41.4deg)}55.6%{transform:rotate(58.1deg)}56.9%{transform:rotate(71.5deg)}58.3%{transform:rotate(73.2deg)}59.7%{transform:rotate(57.3deg)}61.1%{transform:rotate(30.2deg)}62.5%{transform:rotate(5.9deg)}63.9%{transform:rotate(11.4deg)}65.3%{transform:rotate(28.6deg)}66.7%{transform:rotate(45.6deg)}68.1%{transform:rotate(58.4deg)}69.4%{transform:rotate(66.9deg)}70.8%{transform:rotate(71.8deg)}72.2%{transform:rotate(64.9deg)}73.6%{transform:rotate(42.8deg)}75%{transform:rotate(13.4deg)}76.4%{transform:rotate(0.3deg)}77.8%{transform:rotate(3.6deg)}79.2%{transform:rotate(10.5deg)}80.6%{transform:rotate(15.8deg)}81.9%{transform:rotate(18.1deg)}83.3%{transform:rotate(17.8deg)}84.7%{transform:rotate(15.7deg)}86.1%{transform:rotate(12.6deg)}87.5%{transform:rotate(9.3deg)}88.9%{transform:rotate(6.2deg)}90.3%{transform:rotate(3.7deg)}91.7%{transform:rotate(2deg)}93.1%{transform:rotate(0.9deg)}94.4%{transform:rotate(0.4deg)}95.8%{transform:rotate(0.1deg)}97.2%{transform:rotate(-0deg)}98.6%{transform:rotate(-0deg)}100%{transform:rotate(0deg)}}
+@keyframes panno3{0%{transform:rotate(0deg)}1.4%{transform:rotate(0deg)}2.8%{transform:rotate(0deg)}4.2%{transform:rotate(0deg)}5.6%{transform:rotate(0.3deg)}6.9%{transform:rotate(1.3deg)}8.3%{transform:rotate(3.3deg)}9.7%{transform:rotate(6.5deg)}11.1%{transform:rotate(10.9deg)}12.5%{transform:rotate(16.4deg)}13.9%{transform:rotate(22.8deg)}15.3%{transform:rotate(29.9deg)}16.7%{transform:rotate(37.4deg)}18.1%{transform:rotate(45.2deg)}19.4%{transform:rotate(53deg)}20.8%{transform:rotate(60.8deg)}22.2%{transform:rotate(62.8deg)}23.6%{transform:rotate(51.6deg)}25%{transform:rotate(32deg)}26.4%{transform:rotate(14deg)}27.8%{transform:rotate(16.3deg)}29.2%{transform:rotate(29.1deg)}30.6%{transform:rotate(44.3deg)}31.9%{transform:rotate(57.8deg)}33.3%{transform:rotate(65.8deg)}34.7%{transform:rotate(59.6deg)}36.1%{transform:rotate(42.5deg)}37.5%{transform:rotate(20deg)}38.9%{transform:rotate(12.7deg)}40.3%{transform:rotate(21.9deg)}41.7%{transform:rotate(36.8deg)}43.1%{transform:rotate(51.4deg)}44.4%{transform:rotate(63.5deg)}45.8%{transform:rotate(64.3deg)}47.2%{transform:rotate(52deg)}48.6%{transform:rotate(31.3deg)}50%{transform:rotate(13.4deg)}51.4%{transform:rotate(16.2deg)}52.8%{transform:rotate(29.3deg)}54.2%{transform:rotate(44.6deg)}55.6%{transform:rotate(58.1deg)}56.9%{transform:rotate(65.9deg)}58.3%{transform:rotate(59.4deg)}59.7%{transform:rotate(42deg)}61.1%{transform:rotate(19.6deg)}62.5%{transform:rotate(12.9deg)}63.9%{transform:rotate(22deg)}65.3%{transform:rotate(36.1deg)}66.7%{transform:rotate(49.4deg)}68.1%{transform:rotate(59.3deg)}69.4%{transform:rotate(63.2deg)}70.8%{transform:rotate(53.6deg)}72.2%{transform:rotate(34.4deg)}73.6%{transform:rotate(13.6deg)}75%{transform:rotate(7.8deg)}76.4%{transform:rotate(11deg)}77.8%{transform:rotate(16.5deg)}79.2%{transform:rotate(20.8deg)}80.6%{transform:rotate(22.7deg)}81.9%{transform:rotate(22.2deg)}83.3%{transform:rotate(19.7deg)}84.7%{transform:rotate(16.1deg)}86.1%{transform:rotate(12.1deg)}87.5%{transform:rotate(8.2deg)}88.9%{transform:rotate(4.8deg)}90.3%{transform:rotate(2.3deg)}91.7%{transform:rotate(0.7deg)}93.1%{transform:rotate(-0.2deg)}94.4%{transform:rotate(-0.5deg)}95.8%{transform:rotate(-0.5deg)}97.2%{transform:rotate(-0.3deg)}98.6%{transform:rotate(-0.2deg)}100%{transform:rotate(0deg)}}
+@keyframes acqua{0%{transform:translateY(74%) rotate(-0deg)}1.4%{transform:translateY(74%) rotate(-0deg)}2.8%{transform:translateY(73.7%) rotate(-0deg)}4.2%{transform:translateY(72%) rotate(-0deg)}5.6%{transform:translateY(69.1%) rotate(-0.1deg)}6.9%{transform:translateY(65.2%) rotate(-0.3deg)}8.3%{transform:translateY(60.4%) rotate(-0.6deg)}9.7%{transform:translateY(54.9%) rotate(-1.2deg)}11.1%{transform:translateY(48.9%) rotate(-1.9deg)}12.5%{transform:translateY(42.6%) rotate(-2.8deg)}13.9%{transform:translateY(36.1%) rotate(-3.6deg)}15.3%{transform:translateY(29.7%) rotate(-4.4deg)}16.7%{transform:translateY(23.5%) rotate(-5.1deg)}18.1%{transform:translateY(17.6%) rotate(-5.8deg)}19.4%{transform:translateY(12.3%) rotate(-6.4deg)}20.8%{transform:translateY(7.7%) rotate(-6.9deg)}22.2%{transform:translateY(4%) rotate(-7.2deg)}23.6%{transform:translateY(1.4%) rotate(-7.4deg)}25%{transform:translateY(0.1%) rotate(-7.4deg)}26.4%{transform:translateY(0%) rotate(-7.3deg)}27.8%{transform:translateY(0%) rotate(-7.2deg)}29.2%{transform:translateY(0%) rotate(-7.1deg)}30.6%{transform:translateY(0%) rotate(-7.1deg)}31.9%{transform:translateY(0%) rotate(-7.1deg)}33.3%{transform:translateY(0%) rotate(-7.2deg)}34.7%{transform:translateY(0%) rotate(-7.2deg)}36.1%{transform:translateY(0%) rotate(-7.2deg)}37.5%{transform:translateY(0%) rotate(-7.2deg)}38.9%{transform:translateY(0%) rotate(-7.2deg)}40.3%{transform:translateY(0%) rotate(-7.2deg)}41.7%{transform:translateY(0%) rotate(-7.2deg)}43.1%{transform:translateY(0%) rotate(-7.2deg)}44.4%{transform:translateY(0%) rotate(-7.2deg)}45.8%{transform:translateY(0%) rotate(-7.2deg)}47.2%{transform:translateY(0%) rotate(-7.2deg)}48.6%{transform:translateY(0%) rotate(-7.2deg)}50%{transform:translateY(0%) rotate(-7.2deg)}51.4%{transform:translateY(0%) rotate(-7.2deg)}52.8%{transform:translateY(0%) rotate(-7.2deg)}54.2%{transform:translateY(0%) rotate(-7.2deg)}55.6%{transform:translateY(0%) rotate(-7.2deg)}56.9%{transform:translateY(0%) rotate(-7.2deg)}58.3%{transform:translateY(0%) rotate(-7.2deg)}59.7%{transform:translateY(0%) rotate(-7.2deg)}61.1%{transform:translateY(0%) rotate(-7.2deg)}62.5%{transform:translateY(0%) rotate(-7.2deg)}63.9%{transform:translateY(0%) rotate(-7.1deg)}65.3%{transform:translateY(0%) rotate(-7deg)}66.7%{transform:translateY(0%) rotate(-6.7deg)}68.1%{transform:translateY(0.1%) rotate(-6.4deg)}69.4%{transform:translateY(0.9%) rotate(-6deg)}70.8%{transform:translateY(2.8%) rotate(-5.5deg)}72.2%{transform:translateY(5.6%) rotate(-5deg)}73.6%{transform:translateY(9.1%) rotate(-4.5deg)}75%{transform:translateY(13.2%) rotate(-4deg)}76.4%{transform:translateY(17.9%) rotate(-3.5deg)}77.8%{transform:translateY(23%) rotate(-3deg)}79.2%{transform:translateY(28.3%) rotate(-2.5deg)}80.6%{transform:translateY(33.9%) rotate(-2deg)}81.9%{transform:translateY(39.5%) rotate(-1.5deg)}83.3%{transform:translateY(45.1%) rotate(-1.1deg)}84.7%{transform:translateY(50.5%) rotate(-0.7deg)}86.1%{transform:translateY(55.6%) rotate(-0.4deg)}87.5%{transform:translateY(60.3%) rotate(-0.1deg)}88.9%{transform:translateY(64.5%) rotate(0deg)}90.3%{transform:translateY(68.1%) rotate(0.1deg)}91.7%{transform:translateY(70.9%) rotate(0.1deg)}93.1%{transform:translateY(72.9%) rotate(0.1deg)}94.4%{transform:translateY(73.9%) rotate(0deg)}95.8%{transform:translateY(74%) rotate(-0deg)}97.2%{transform:translateY(74%) rotate(-0deg)}98.6%{transform:translateY(74%) rotate(-0deg)}100%{transform:translateY(74%) rotate(-0deg)}}

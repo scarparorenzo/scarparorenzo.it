@@ -1,0 +1,39 @@
+/* Privacy: indice a sinistra e testo di legge a destra. Il testo è quello online, invariato. Componenti in ../base/stile.css */
+.apertura{padding-bottom:30px}
+.apertura>p{margin-top:16px;max-width:36em}
+.corpo{display:grid;gap:var(--g);grid-template-columns:minmax(0,1fr)}
+.indice{padding-block:14px}
+.indice a{display:flex;align-items:center;min-height:48px;font-weight:700;font-size:18px;letter-spacing:-.015em;text-decoration:none}
+.indice li+li{border-top:1px solid #aab7d3}
+.indice a:hover{color:var(--blu)}
+.legge section+section{margin-top:44px;padding-top:36px;border-top:1px solid #cfd8e6}
+.legge h2{font-size:28px;line-height:1.12;margin-bottom:16px;scroll-margin-top:24px}
+.legge h3{scroll-margin-top:24px}
+.legge :is(p,li){line-height:1.6;overflow-wrap:break-word}
+.legge p+p,.legge ul+p{margin-top:14px}
+.legge ul{margin-top:14px;display:grid;gap:12px}
+.legge li{position:relative;padding-left:22px}
+.legge li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--blu)}
+.legge b{font-weight:700}
+.legge a{color:var(--blu);font-weight:600}
+.legge a:hover{text-decoration-thickness:2.5px}
+.preferenze{margin:28px calc(var(--p)*-.45) 0;padding:24px calc(var(--p)*.9);border-radius:24px;background:var(--azz)}
+.preferenze h3{margin-bottom:10px}
+#scelta-stato{font-weight:700}
+.scelta{display:flex;flex-wrap:wrap;gap:10px}
+.scelta[hidden]{display:none}
+.scelta .tasto{flex:1 1 130px;max-width:240px;justify-content:center;border:0;background:none;font-family:inherit;cursor:pointer}
+.scelta .tasto:hover{background:var(--notte)}
+.legge .nota{color:var(--tenue);font-size:16px}
+@media(min-width:600px){
+  .apertura{padding-bottom:var(--p)}
+  .apertura h1{font-size:clamp(40px,5vw,74px)}
+  .legge h2{font-size:clamp(28px,2.600vw,38px)}
+  .legge :is(p,li){font-size:18px;max-width:42em}
+  .preferenze{margin-inline:0;padding:28px 30px}
+}
+@media(min-width:900px){
+  .corpo{grid-template-columns:calc(4*var(--c) + 3*var(--g)) minmax(0,1fr);align-items:start}
+  .indice{position:sticky;top:var(--m);padding-block:clamp(18px,2vw,30px)}
+  .legge{padding-inline:clamp(40px,5vw,84px)}
+}

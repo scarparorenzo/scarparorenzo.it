@@ -1,0 +1,107 @@
+/* Caldaie. Un solo momento animato: la caldaia dell'apertura che si accende. */
+/* ---------- la caldaia della home (stessi strati, stesso display) */
+.fig{position:absolute;width:var(--l);right:var(--d);bottom:var(--b);container-type:inline-size;pointer-events:none;aspect-ratio:450/980}
+.fig img{position:absolute;display:block;max-width:none;height:auto}
+.base{left:-28.889%;top:-6.122%;width:173.333%}
+.tubo{position:absolute;left:0;right:0;top:-240cqw;height:340cqw;overflow:hidden}
+.canna{left:33.333%;width:42.222%;top:calc(240cqw - var(--su))} /* --su: quanto sporge lo scarico sopra la caldaia */
+.man{position:absolute;left:83%;top:68.450%;width:1.200%;height:.95%;border-radius:2px;background:#034b92;transform-origin:50% 226%;transform:rotate(30deg)}
+.disp{position:absolute;left:29.333%;top:65.102%;width:41.333%;height:7.551%}
+.disp .acc{position:absolute;inset:0;color:#fff;font-size:9.333cqw;font-weight:500;letter-spacing:-.02em;line-height:1}
+.fiamma{position:absolute;left:10%;top:27%;width:12.500%;transform-origin:50% 92%}
+.gradi{position:absolute;left:29%;top:0;bottom:0;margin:auto 0;height:1.300em;width:2em;overflow:hidden}
+.gradi div{transform:translateY(-97.143%)}
+.gradi i{display:block;height:1.300em;line-height:1.300em;font-style:normal;font-variant-numeric:tabular-nums}
+.tacche{position:absolute;left:75.500%;top:33%;width:11.800%;height:43%;display:flex;flex-direction:column-reverse;justify-content:space-between}
+.tacche i{height:15.500%;border-radius:1px;background:#8cc9ea}.tacche i:last-child{opacity:.28}
+.mosso .fiamma{animation:scintilla 1.300s .5s both,fiamma .9s 1.800s 9 alternate ease-in-out}
+.mosso .gradi div{animation:sale 5.200s 1.700s both}
+.mosso .tacche i{animation:acceso .4s both}
+.mosso .tacche i:nth-child(1){animation-delay:1.900s}.mosso .tacche i:nth-child(2){animation-delay:3s}.mosso .tacche i:nth-child(3){animation-delay:4.700s}
+.mosso .tacche i:last-child{animation:none}
+.mosso .man{animation:gira 1s .2s both cubic-bezier(.45,0,.2,1)}
+.fuori *{animation-play-state:paused!important}
+@keyframes gira{from{transform:rotate(-52deg)}}
+@keyframes scintilla{0%,18%,30%,46%,58%{opacity:0}20%,28%{opacity:.9}48%,56%{opacity:.9}74%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:none}}
+@keyframes fiamma{from{transform:none}to{transform:scale(.95,1.100)}}
+@keyframes acceso{from{opacity:.28}to{opacity:1}}
+@keyframes sale{0%{transform:translateY(0);animation-timing-function:steps(14)}32%{transform:translateY(-40%);animation-timing-function:steps(11)}66%{transform:translateY(-71.429%);animation-timing-function:steps(6)}88%{transform:translateY(-88.571%);animation-timing-function:steps(3)}100%{transform:translateY(-97.143%)}}
+
+/* ---------- apertura */
+.apertura{--alta:calc(390*var(--u));background:none;padding-bottom:calc(var(--alta) + var(--g) + 26px)}
+.apertura::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(var(--alta) + var(--g));background:var(--blu);border-radius:var(--r)}
+.apertura>p{margin:14px 0 22px}
+.scena{border-radius:var(--r);width:100%;height:var(--alta)}
+.stanza{position:absolute;inset:0;overflow:clip;border-radius:var(--r);container-type:size;background:url(../base/img/cucina-tel.webp) 0 100%/auto 78% no-repeat,linear-gradient(125deg,#cfdef2,var(--cielo) 60%)}
+.stanza .fig{--l:38cqh;--d:9cqw;--b:4cqh;--su:30cqh}
+
+/* ---------- cosa guardare: i tre strumenti stanno su un pezzo di pannello della caldaia */
+.prima{display:grid;gap:var(--g)}
+.guarda .attacco{margin-top:12px;font-size:18px;line-height:1.4}
+.cruscotto{position:relative;z-index:0;margin:14px 0 0;--largo:112px}
+.cruscotto::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--largo);border-radius:22px;background:linear-gradient(115deg,#fff,#f3f6fa 45%,#dbe3ed);box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgb(127 145 168/.25),12px 18px 30px -12px rgb(6 24 52/.35),4px 6px 12px -5px rgb(6 24 52/.22)}
+.cruscotto li{display:grid;grid-template-columns:var(--largo) 1fr;column-gap:16px;align-items:center;min-height:116px;padding-block:5px}
+.strum{display:grid;place-items:center}
+.strum svg{filter:drop-shadow(0 3px 5px rgb(11 31 58/.22))}
+.strum svg{width:88px;height:auto}
+.cruscotto li:nth-child(2) svg{width:80px}
+.cruscotto h3{font-size:21px}
+.cruscotto p{margin-top:5px;line-height:1.4}
+.foto-wa{font-weight:600}
+.guarda .azioni{margin-top:20px}
+
+/* ---------- solo BAXI */
+.solo{overflow:clip}
+.solo p{margin-top:14px;font-size:18px;line-height:1.4}
+.targa{margin-top:26px;padding:26px 20px 10px;border-radius:24px;color:var(--ink);text-align:center;background:linear-gradient(115deg,#fff,#f8fafc 45%,#e1e8f1);box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgb(127 145 168/.25),16px 26px 40px -14px rgb(6 24 52/.38),5px 8px 14px -5px rgb(6 24 52/.25)}
+.targa img{width:84px;height:auto;margin:0 auto 18px}
+.targa li{padding:16px 0;border-top:1px solid #c8d3e1;font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+.cura h2{font-size:calc(31*var(--u))}
+.cura p{margin-top:12px;font-size:18px;line-height:1.4}
+.cura .rimando{margin-top:12px}
+
+@media(max-width:379px){.cruscotto{--largo:96px}.cruscotto li{column-gap:14px}.strum svg{width:78px}.cruscotto li:nth-child(2) svg{width:72px}}
+@media(max-width:599px){.scena{box-shadow:none}.scena::before,.scena::after{display:none}}
+@media(min-width:600px){
+  .apertura{--largo:calc(5*var(--c) + 4*var(--g));background:var(--blu);padding-bottom:var(--p);min-height:560px}
+  .apertura::before{display:none}
+  .apertura>:not(.tacca){--sx:7;width:calc((100% + 2*var(--p) - 11*var(--g))/12*var(--sx) + var(--g)*(var(--sx) - 1) - var(--p) - clamp(14px,2.200vw,32px));max-width:none}
+  .apertura>p{max-width:23em!important}
+  .apertura>p{margin:clamp(14px,1.700vw,24px) 0 clamp(24px,2.800vw,40px)}
+  .scena{width:var(--largo);height:calc(100% - 84px)}
+  .scena::after{--l:radial-gradient(circle at 0 0,transparent 33.5px,var(--bg) 34px);background-size:35.5px 35.5px,var(--k) var(--k);background-position:100% calc(var(--r) - 34px),0 100%}
+  .stanza{background-size:auto 66%,auto}
+  .stanza .fig{--l:min(39cqh,50cqw);--d:12cqw}
+
+  .guarda .attacco{margin-top:clamp(12px,1.500vw,22px);font-size:clamp(18px,1.500vw,21px)}
+  .cruscotto{--alto:clamp(190px,18vw,250px);display:grid;grid-template-columns:1.150fr 1fr 1fr;margin-top:clamp(26px,3vw,42px)}
+  .cruscotto::before{inset:0 0 auto;width:auto;height:var(--alto);border-radius:clamp(22px,2.200vw,32px)}
+  .cruscotto li{grid-template-columns:none;grid-template-rows:var(--alto) auto;row-gap:clamp(18px,1.800vw,26px);align-items:start;min-height:0;padding-block:0}
+  .strum{height:100%;justify-items:start;padding-left:clamp(20px,2.400vw,36px)}
+  .cruscotto li>div:last-child{padding:0 clamp(8px,1vw,16px) 0 clamp(20px,2.400vw,36px)}
+  .strum svg{width:min(76%,270px)}.cruscotto li:nth-child(2) svg{width:auto;height:calc(var(--alto)*.74)}.cruscotto li:nth-child(3) svg{width:min(72%,214px)}
+  .cruscotto h3{font-size:clamp(21px,2vw,29px)}
+  .cruscotto p{margin-top:8px;font-size:clamp(17px,1.350vw,19px)}
+  .foto-wa{grid-column:2;align-self:center;padding-left:24px;font-size:clamp(17px,1.4vw,20px);line-height:1.3}
+  .guarda .azioni{margin-top:clamp(26px,3vw,42px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+
+  .solo{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(24px,5vw,80px);align-items:center}
+  .solo p{font-size:clamp(18px,1.500vw,21px);max-width:27em;margin-top:clamp(14px,1.700vw,24px)}
+  .targa{margin:0;padding:clamp(20px,2.400vw,34px) clamp(14px,2.200vw,32px) clamp(6px,.8vw,12px);border-radius:clamp(22px,2.200vw,32px)}
+  .targa img{width:clamp(70px,7vw,102px);margin-bottom:clamp(14px,1.700vw,24px)}
+  .targa li{font-size:clamp(17px,1.600vw,23px);padding:clamp(12px,1.300vw,18px) 0}
+  .cura{display:flex;flex-direction:column;align-items:flex-start}
+  .cura h2{font-size:clamp(28px,3.400vw,49px)}
+  .cura p{font-size:clamp(18px,1.500vw,21px);max-width:24em}
+  .cura .rimando{margin-top:auto;padding-top:clamp(16px,2vw,28px);min-height:0}
+}
+@media(min-width:900px){
+  .apertura{--largo:calc(6*var(--c) + 5*var(--g))}
+  .apertura>:not(.tacca){--sx:6}
+  .stanza{background-image:url(../base/img/cucina-pc.webp),linear-gradient(125deg,#cfdef2,var(--cielo) 60%);background-size:cover,auto;background-position:0 100%}
+  .stanza .fig{--l:min(39cqh,42cqw);--d:12cqw}
+  .guarda .azioni{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+  .foto-wa{grid-column:auto;max-width:14em;padding-left:10px}
+}
+section[id]{scroll-margin-top:var(--m)}

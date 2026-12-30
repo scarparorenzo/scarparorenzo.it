@@ -1,0 +1,135 @@
+/* Climatizzatori: apertura accesa, casa in sezione, filtri, telecomando, modulo. La base comune e' in ../base/stile.css */
+
+/* ---------- apertura: la stanza sta a destra, il pavimento prosegue per tutto il campo */
+.clima .testata .tel{background:none}
+.clima .apertura{--sw:calc(100vw - 2*var(--m));overflow:clip;padding-bottom:calc(var(--sw)*.86);background:linear-gradient(125deg,#0b5aa8,var(--blu) 45%,#043a73)}
+.clima h1{font-size:calc(45*var(--u))}
+.testo>p{margin-top:14px;font-size:18px;line-height:1.42}
+.testo .azioni{margin-top:20px}
+.testo .rimando{margin-top:12px}
+.scena{position:absolute;z-index:-1;right:0;bottom:0;width:var(--sw);aspect-ratio:923/800;pointer-events:none}
+.scena::before{content:"";position:absolute;right:100%;bottom:0;width:100vw;height:12.250%;background:linear-gradient(rgb(11 72 138/.75),rgb(6 61 122/.75));border-top:2px solid rgb(59 130 196/.75)}
+.stanza{position:absolute;inset:auto 0 0;width:100%;height:auto}
+.fig{position:absolute;width:74%;right:13%;top:17%;aspect-ratio:900/290;container-type:inline-size}
+.fig img{position:absolute;display:block;max-width:none}
+.base{left:-16.667%;top:-20.690%;width:135.556%}
+.aletta{left:5.556%;top:78.621%;width:88.889%;transform-origin:50% 0;transform:translateY(58%) scaleY(.7)}
+.temp{position:absolute;right:4.300%;top:33.500%;color:#35669b;font-size:5.111cqw;font-weight:400;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:.36em}
+.temp i{width:.16em;height:.16em;border-radius:50%;background:#1591bf}
+.aria{position:absolute;left:-22.222%;top:86.207%;width:142.222%;aspect-ratio:1280/480;mask:linear-gradient(90deg,#000 80%,transparent 98%)}
+.aria img{inset:0;width:100%}.v1{opacity:.55}.v2{opacity:.45}.v3{opacity:.5}
+.js .apertura:not(.acceso){.aletta{transform:none}.aria{opacity:0}.temp{opacity:.4}}
+.mosso{
+  .aletta{transition:transform 1.500s cubic-bezier(.45,0,.15,1)}
+  .temp{transition:opacity .5s}
+  .aria{transition:opacity 1.400s .6s}
+  .v1{animation:vena 5s .6s 3 both}.v2{animation:vena 5s 2.200s 3 both}.v3{animation:vena 5s 3.900s 3 both}
+}
+.fermo-fuori .aria img{animation-play-state:paused!important}
+@keyframes vena{0%{opacity:0;transform:translateY(-16%)}35%{opacity:.95}100%{opacity:0;transform:translate(-3%,14%)}}
+
+/* ---------- quale fa per voi: la casa in sezione con le quattro domande attorno */
+.capo p,.foto-due p,.installa p,.pulire p,.prove p,.poi p,.pompe p,.dove p{font-size:18px;line-height:1.45}
+.capo p{margin-top:12px}
+.casa{margin-top:22px}
+.casa svg{overflow:visible;width:calc(100% + 2*var(--p) - 12px);margin-inline:calc(6px - var(--p));height:auto}
+.fili{display:none}
+.casa ul{margin-top:14px}
+.casa li{padding:15px 0;border-top:1px solid #a9b8d6}
+.casa h3{font-size:22px}
+.casa li p{margin-top:4px}
+.foto-due{padding-top:18px;border-top:1px solid #a9b8d6}
+.foto-due p{font-weight:600}
+.foto-due .rimando{margin-top:8px}
+
+/* ---------- installazione e pulizia */
+.installa{overflow:clip}
+.installa p{margin-top:12px}
+.esterna{display:block;overflow:visible;width:min(100%,300px);height:auto;margin:22px auto 0}
+.pulire{display:grid;gap:22px;overflow:clip}
+.pulire h3{font-size:22px}
+.pulire div p{margin-top:6px}
+.filtri{overflow:visible;width:100%;height:auto;order:-1}
+.pulire h2{order:-2}
+
+/* ---------- guasto */
+.guasto{background:linear-gradient(125deg,#07498f,var(--notte) 45%,#032a55);display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 104px;column-gap:16px}
+.guasto h2,.guasto .poi{grid-column:1/-1}
+.telecomando{grid-area:2/2;width:132px;margin:6px -18px 0 -10px;height:auto;align-self:start}
+.telecomando text{font-family:Jakarta,sans-serif}
+.prove{grid-area:2/1}
+.prove li{font-size:20px;font-weight:700;line-height:1.28;letter-spacing:-.02em;padding:15px 0;border-top:1px solid rgb(255 255 255/.24)}
+.prove ul{margin-top:14px}
+.prove li:last-child{padding-bottom:0}
+.poi .azioni{margin-top:18px}
+
+/* ---------- in fondo, senza spingere */
+.pompe h2,.dove h2{font-size:27px;line-height:1.12}
+.pompe p,.dove p{margin-top:10px}
+.pompe .rimando,.dove .rimando{margin-top:10px}
+
+@media(min-width:600px){
+  .capo p,.foto-due p,.installa p,.pulire p,.prove p,.poi p,.pompe p,.dove p{font-size:clamp(17px,1.400vw,20px)}
+  .clima .apertura{--sw:calc((min(100vw,var(--max)) - 2*var(--m))*.6);padding-bottom:var(--p);min-height:clamp(560px,50vw,740px);display:grid;align-items:center}
+  .clima h1{font-size:clamp(44px,6.300vw,94px)}
+  .testo{width:min(38vw,540px);margin-bottom:clamp(44px,4.500vw,64px)}
+  .clima h1{white-space:nowrap}
+  .testo>p{font-size:clamp(17px,1.500vw,21px);margin-top:clamp(14px,1.600vw,24px)}
+  .testo .azioni{margin-top:clamp(20px,2.200vw,34px);max-width:400px}
+  .testo .rimando{margin-top:clamp(12px,1.400vw,20px)}
+  .fig{width:62%;right:16%;top:auto;bottom:59%}
+
+  .capo{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,80px);align-items:end}
+  .capo p{margin:0}
+  .casa svg{width:min(100%,620px);margin-inline:auto}
+  .casa ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,56px)}
+  .casa h3{font-size:clamp(21px,1.750vw,26px)}
+  .foto-due{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:4px}
+  .foto-due p{max-width:32em}.foto-due .rimando{margin:0;flex:none}
+
+  .installa h2,.pulire h2{font-size:clamp(30px,3.500vw,52px)}
+  .installa h2{font-size:clamp(23px,3.500vw,52px)}
+  .installa{display:flex;flex-direction:column}
+  .esterna{width:100%;max-width:380px;margin:auto auto 0;padding-top:24px}
+  .pulire{grid-template-columns:1fr 1fr;gap:clamp(20px,2.200vw,32px) clamp(22px,3vw,44px)}
+  .pulire h2{grid-column:1/3}
+  .pulire h3{font-size:clamp(21px,1.750vw,26px)}
+  .filtri{order:0;grid-column:1/3;width:min(100%,560px);margin:0 auto calc(-.3*var(--p))}
+
+  .guasto{grid-template-columns:clamp(150px,17vw,240px) minmax(0,1fr);gap:clamp(18px,2vw,28px) clamp(24px,4vw,64px)}
+  .guasto h2{grid-area:1/2}
+  .telecomando{grid-area:1/1/4/2;width:115%;margin:0 -4% 0 -12%;align-self:center}
+  .prove{grid-area:2/2}.guasto .poi{grid-area:3/2}
+  .prove li{font-size:clamp(20px,1.900vw,27px)}
+  .poi .azioni{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+  .pompe h2,.dove h2{font-size:clamp(26px,2.500vw,36px)}
+}
+@media(min-width:1100px){
+  .clima .testata .tel{background:var(--w)}.clima .testata .tel:hover{background:var(--azz)}
+  .casa{position:relative;margin:clamp(10px,1.500vw,24px) auto 0}
+  .casa svg{width:58%}
+  .fili{display:block}
+  .casa ul{display:block;margin:0}
+  .casa li{position:absolute;width:19.500%;padding:0;border:0}
+  .casa li:nth-child(1){left:0;top:21.800%;text-align:right;translate:0 -.8em}
+  .casa li:nth-child(2){left:0;top:72.400%;text-align:right;translate:0 -.8em}
+  .casa li:nth-child(3){right:0;top:17.800%;translate:0 -.8em}
+  .casa li:nth-child(4){right:0;top:58.400%;translate:0 -.8em}
+  .foto-due{margin-top:clamp(20px,2.200vw,34px);padding-top:clamp(18px,1.800vw,28px)}
+  .guasto{grid-template-columns:clamp(190px,17vw,250px) minmax(0,1.150fr) minmax(0,1fr);padding-block:clamp(34px,3.400vw,52px)}
+  .guasto h2{grid-area:1/2/2/4;align-self:end}
+  .telecomando{grid-area:1/1/3/2}
+  .prove>p,.poi>p{line-height:1.45}
+  .prove{grid-area:2/2}.guasto .poi{grid-area:2/3}
+  .poi .azioni{grid-template-columns:1fr}
+}
+@media(min-width:600px) and (max-width:767px){ /* telefono grande o girato: installazione e pulizia una sotto l'altra */
+  .installa,.pulire{grid-column:1/-1}
+  .esterna{width:300px}
+  .testo .tasto{padding:0 16px;font-size:18px;gap:8px}.testo .tasto span{font-size:15px}
+  .testo .rimando{gap:8px;white-space:nowrap}
+  .fig{width:56%;right:13%}
+}
+@media(max-width:379px){.telecomando{width:110px}.guasto{grid-template-columns:minmax(0,1fr) 84px;column-gap:12px}.prove li{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.aria img{opacity:.5}}

@@ -1,62 +1,54 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zone coperte: Vigevano, Lomellina e Milanese | Scarparo Renzo srl</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zone coperte: Vigevano, Lomellina e Milanese | Scarparo Renzo Srl</title>
 <meta name="description" content="Scrivete il vostro comune e vedete subito se la zona è coperta per caldaie BAXI, climatizzatori ed elettrodomestici. Siamo a Vigevano, in Corso Genova 112.">
-<meta name="theme-color" content="#034b92">
-<meta property="og:title" content="Zone coperte: Vigevano, Lomellina e Milanese | Scarparo Renzo srl">
+<meta name="theme-color" content="#f1f4fa">
+<link rel="canonical" href="https://scarparorenzo.it/zone-coperte/">
+<link rel="icon" href="/base/img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="/base/img/icona-180.png">
+<meta property="og:title" content="Zone coperte: Vigevano, Lomellina e Milanese | Scarparo Renzo Srl">
 <meta property="og:description" content="Scrivete il vostro comune e vedete subito se la zona è coperta per caldaie BAXI, climatizzatori ed elettrodomestici. Siamo a Vigevano, in Corso Genova 112.">
 <meta property="og:locale" content="it_IT">
-<link rel="canonical" href="https://scarparorenzo.it/zone-coperte/">
-<meta property="og:url" content="https://scarparorenzo.it/zone-coperte/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://scarparorenzo.it/zone-coperte/">
 <meta property="og:image" content="https://scarparorenzo.it/img/condivisione.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/favicon-32.png" type="image/png">
-<link rel="apple-touch-icon" href="/img/icona-180.png">
-<link rel="stylesheet" href="/sito.css?v=14">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/base/font/jakarta.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/base/stile.css?v=5">
+<link rel="stylesheet" href="/zone-coperte/pagina.css?v=5">
 </head>
-<body>
-<a class="skip" href="#contenuto">Vai al contenuto</a>
-<script src="/avviso.js?v=14"></script>
+<body class="p-zone-coperte">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
 
-<header class="testata" id="menu">
-  <div class="wrap">
-    <a class="nome" href="/"><img src="/img/logo-138.png" alt="" width="138" height="128"><span>Scarparo Renzo<small>Vigevano, dal 1974</small></span></a>
-    <a class="tel-testata" href="tel:+39038171400">0381 71400</a>
-    <button class="apri" type="button" aria-expanded="false" aria-controls="voci">Menu</button>
-    <ul class="voci" id="voci">
-      <li><a href="/caldaia/">Caldaie</a></li>
-      <li><a href="/climatizzazione/">Climatizzazione</a></li>
-      <li><a href="/elettrodomestici/">Elettrodomestici</a></li>
-      <li><a href="/zone-coperte/" aria-current="page">Zone coperte</a></li>
-      <li><a href="/storia/">Storia</a></li>
-      <li><a href="/contatti/">Contatti</a></li>
-      <li class="voce-tel"><a href="tel:+39038171400">0381 71400</a></li>
-    </ul>
-  </div>
+<header class="testata">
+  <a class="marca" href="/" aria-label="Scarparo Renzo, pagina iniziale"><img src="/base/img/logo-138.png" width="138" height="128" alt=""><span>Scarparo Renzo</span></a>
+  <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Menu principale"><a href="/caldaia/">Caldaie</a><a class="sotto" href="/manutenzione-caldaia/">Manutenzione</a><a href="/climatizzatori/">Climatizzatori</a><a href="/elettrodomestici/">Elettrodomestici</a><a class="sotto" href="/riparazione-elettrodomestici/">Riparazioni</a><a href="/chi-siamo/">Chi siamo</a><a href="/storia/">Storia</a><a class="sotto" href="/zone-coperte/" aria-current="page">Zone coperte</a><a href="/contatti/">Contatti</a></nav>
+  <a class="tel" href="tel:+39038171400" aria-label="Telefono 0381 71400">0381&nbsp;71400</a>
 </header>
 
 <main id="contenuto">
-  <div class="apertura apertura--breve">
-    <div class="wrap zone">
-      <div class="zone__testo">
-        <h1>Lavoriamo nella vostra zona?</h1>
-        <p class="zone__invito">Scrivete il vostro comune e lo sapete subito, per la caldaia BAXI, il climatizzatore o un elettrodomestico da riparare.</p>
-        <form class="cerca solo-js" id="cerca-comune" action="/zone-coperte/">
-          <label for="comune">Il vostro comune</label>
-          <div class="cerca__riga"><input id="comune" name="comune" list="comuni" autocomplete="address-level2" maxlength="60" enterkeyhint="search"><button class="tasto" type="submit">Cercate</button></div>
-          <datalist id="comuni" data-comuni></datalist>
-        </form>
-        <div class="esito" id="esito" role="status" hidden></div>
-      </div>
-      <figure class="zone__mappa">
-        <!-- ZONE mappa -->
-<svg id="mappa" viewBox="26 60 766 879" data-vista="26 60 766 879" role="img" aria-labelledby="mappa-t"><title id="mappa-t">Mappa dei comuni coperti attorno a Vigevano</title>
+<section class="campo apertura" aria-labelledby="t0">
+  <div class="testo">
+    <h1 id="t0">Lavoriamo nella&nbsp;vostra zona?</h1>
+    <p class="solo-js">Scrivete il comune, o toccatelo sulla mappa.</p>
+    <p class="senza-js">Cercate il vostro comune nell’elenco.</p>
+    <form class="cerca solo-js" id="cerca-comune" action="#" role="search">
+      <label for="comune">Il vostro comune</label>
+      <div class="riga"><input id="comune" name="comune" list="comuni" autocomplete="address-level2" maxlength="60" enterkeyhint="search"><button type="submit">Cerca</button></div>
+      <datalist id="comuni"></datalist>
+    </form>
+    <div class="esito bianco" id="esito" role="status" hidden></div>
+    <a class="rimando giu" href="#comuni-coperti">Tutti i comuni</a>
+  </div>
+  <div class="quadro azz tacca">
+    <svg id="mappa" viewBox="-4 -4 866 933" data-vista="-4 -4 866 933" role="img" aria-labelledby="mappa-t"><title id="mappa-t">Mappa dei comuni coperti attorno a Vigevano</title>
 <g id="forme">
 <path class="n" data-n="Arconate" d="M431,54L435,61L438,62L440,61L442,62L446,68L449,78L449,86L447,87L445,92L440,92L428,97L421,99L416,100L406,95L399,96L394,97L395,93L399,80L410,69L414,49L418,50L429,51L431,54Z"/>
 <path class="n" data-n="Basiglio" d="M787,352L790,352L801,374L810,399L810,400L807,404L802,405L790,414L786,412L787,411L786,409L784,403L780,396L779,395L776,395L773,396L770,395L766,386L764,365L761,360L765,362L767,361L769,359L771,353L772,351L777,349L785,352L787,352Z"/>
@@ -209,72 +201,53 @@
 <path class="e" data-n="Zerbolò" d="M580,532L590,537L594,544L596,548L596,550L603,562L617,569L626,568L628,567L630,566L633,566L638,573L640,580L641,581L642,582L646,581L664,586L667,593L669,596L673,598L682,600L685,602L686,605L687,608L686,620L685,630L686,632L689,634L683,635L664,648L662,658L659,663L653,659L651,656L650,655L651,654L648,648L646,646L642,649L640,648L638,643L638,639L639,635L642,633L642,632L628,631L624,631L612,630L597,624L589,617L589,612L590,608L590,606L588,597L582,599L570,594L566,584L565,575L570,569L565,559L563,558L558,558L556,556L554,553L554,547L556,543L569,535L576,534L580,532Z"/>
 <path class="c" data-n="Zibido San Giacomo" d="M738,323L751,331L753,340L758,347L761,354L761,360L764,365L764,367L766,380L761,384L755,386L749,385L743,385L738,386L730,392L730,394L726,398L714,394L712,394L711,393L710,388L706,384L702,380L697,378L692,379L686,380L681,374L680,368L681,365L683,364L688,363L694,363L698,360L700,356L700,349L697,344L693,341L693,342L686,340L685,338L686,331L690,326L691,325L687,316L684,313L680,312L678,313L678,304L681,304L685,301L684,293L681,288L684,286L688,286L690,291L697,293L700,291L703,295L704,298L713,304L714,306L716,312L712,318L714,328L726,332L729,335L738,332L739,327L738,323Z"/>
 </g>
-<g aria-hidden="true"><text x="453" y="455">Vigevano</text><text x="319" y="547">Mortara</text><text x="308" y="793">Mede</text><text x="525" y="620">Garlasco</text><text x="484" y="337">Abbiategrasso</text><text x="447" y="224">Magenta</text><text x="166" y="466">Robbio</text><text x="714" y="256">Corsico</text></g></svg>
-<!-- /ZONE mappa -->
-        <button class="link-tasto" id="mappa-intera" type="button" hidden>Tornate alla mappa intera</button>
-        <figcaption>
-          <ul class="legenda"><li><i class="e"></i>Caldaie, climatizzatori ed elettrodomestici</li><li><i class="c"></i>Solo caldaie</li><li><i class="n"></i>Fuori zona</li></ul>
-          <p class="solo-js">Potete anche toccare un comune sulla mappa.</p>
-        </figcaption>
-      </figure>
-    </div>
-    <svg class="onda" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C260 8 520 8 760 40S1080 70 1200 30" fill="none" stroke="#d1d8ea" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
-  </div>
-  <div class="sezione">
-    <div class="wrap">
-      <section class="testo" id="altro" aria-labelledby="t-altro">
-        <h2 id="t-altro">Per tutto il resto</h2>
-        <div>
-<p>State pensando a una pompa di calore o a un sistema ibrido? Chiamateci e ne parliamo.</p>
-<p>Per comprare un elettrodomestico non conta dove abitate: il negozio è in Corso Genova 112 a Vigevano, e ci farà piacere vedervi.</p>
-        </div>
-      </section>
-      <section class="testo elenco-comuni" aria-labelledby="t-elenco">
-        <h2 id="t-elenco">Tutti i comuni</h2>
-        <div>
-<!-- ZONE elenco -->
-<h3>Caldaie, climatizzatori ed elettrodomestici, 63 comuni</h3>
-<p><b>Provincia di Pavia:</b> Alagna, Albonese, Bereguardo, Borgo San Siro, Breme, Candia Lomellina, Casorate Primo, Cassolnovo, Castello d&#x27;Agogna, Castelnovetto, Ceretto Lomellina, Cergnago, Cilavegna, Confienza, Cozzo, Dorno, Ferrera Erbognone, Frascarolo, Galliavola, Gambarana, Gambolò, Garlasco, Gravellona Lomellina, Gropello Cairoli, Langosco, Lomello, Mede, Mezzana&nbsp;Bigli, Mortara, Nicorvo, Olevano di Lomellina, Ottobiano, Palestro, Parona, Pieve Albignola, Pieve del Cairo, Robbio, Rosasco, San Giorgio di Lomellina, Sannazzaro de&#x27; Burgondi, Sant&#x27;Angelo Lomellina, Sartirana Lomellina, Scaldasole, Semiana, Suardi, Torre Beretti e Castellaro, Tromello, Trovo, Valeggio, Valle Lomellina, Velezzo Lomellina, Vigevano, Villa Biscossi, Zeme, Zerbolò.</p>
-<p><b>Provincia di Milano:</b> Abbiategrasso, Albairate, Besate, Cassinetta di Lugagnano, Morimondo, Motta Visconti, Ozzero, Robecco sul Naviglio.</p>
-<h3>Solo caldaie, 39 comuni</h3>
-<p><b>Provincia di Pavia:</b> Trivolzio, Villanova d&#x27;Ardenghi.</p>
-<p><b>Provincia di Milano:</b> Arluno, Assago, Bareggio, Bernate Ticino, Binasco, Boffalora sopra Ticino, Bubbiano, Buccinasco, Calvignasco, Casorezzo, Cesano Boscone, Cisliano, Corbetta, Cornaredo, Corsico, Cuggiono, Cusago, Gaggiano, Gudo&nbsp;Visconti, Inveruno, Magenta, Marcallo con Casone, Mesero, Noviglio, Ossona, Pregnana Milanese, Robecchetto con Induno, Rosate, Santo Stefano Ticino, Sedriano, Settimo Milanese, Trezzano sul Naviglio, Turbigo, Vermezzo con Zelo, Vernate, Vittuone, Zibido San Giacomo.</p>
-<!-- /ZONE elenco -->
-        <p class="nota">Elenco aggiornato al 29 dicembre 2026. Confini comunali: Istat, elaborazione openpolis.</p>
-        </div>
-      </section>
-    </div>
-  </div>
-</main>
-
-<section class="contatti" id="contatti" aria-labelledby="t-contatti">
-  <div class="wrap contatti__griglia">
-    <div>
-      <h2 id="t-contatti">Contatti</h2>
-      <p class="dove">Corso Genova&nbsp;112, Vigevano</p>
-      <p class="contatti__frase">Passate pure: ufficio e negozio sono nello stesso posto.</p>
-      <p class="contatti__mappa"><a href="https://maps.app.goo.gl/C6baCKyoXrWKrSg9A">Come arrivare</a></p>
-    </div>
-    <dl class="recapiti">
-      <div><dt>Telefono</dt><dd><a href="tel:+39038171400">0381 71400</a></dd></div>
-      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/393208379401">320 837 9401</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:info@scarparorenzo.it">info@scarparorenzo.it</a></dd></div>
-      <div><dt>Email caldaie</dt><dd><a href="mailto:riscaldamento@scarparorenzo.it">riscaldamento@<wbr>scarparorenzo.it</a></dd></div>
-      <div><dt>Orari</dt><dd>dal lunedì al venerdì <span class="ora">8-12</span> e <span class="ora">14-18</span>, il sabato <span class="ora">8-12</span></dd></div>
-    </dl>
+<g aria-hidden="true"><text x="453" y="455">Vigevano</text><text x="319" y="547">Mortara</text><text x="308" y="793">Mede</text><text x="525" y="620">Garlasco</text><text x="484" y="337">Abbiategrasso</text><text class="su-c" x="447" y="224">Magenta</text><text x="166" y="466">Robbio</text><text class="su-c" x="714" y="256">Corsico</text></g><g id="viaggio" aria-hidden="true" transform="translate(453 506)"><g><image href="../base/img/furgone.webp" x="-58" y="-26" width="116" height="51"/></g></g></svg>
+    <button class="intera" id="mappa-intera" type="button" hidden>Mappa intera</button>
+    <ul class="legenda"><li>Caldaie, climatizzatori ed&nbsp;elettrodomestici</li><li>Solo caldaie</li><li>Fuori zona</li></ul>
   </div>
 </section>
 
-<footer class="piede">
-  <div class="wrap">
-    <p>Scarparo Renzo srl, Corso Genova 112, 27029 Vigevano (PV)<br>Partita IVA, codice fiscale e Registro imprese di Pavia 01972020182, REA PV-235420<br>Capitale sociale 30.000 euro interamente versato</p>
-    <p class="social"><a href="https://www.facebook.com/ScarparoRenzosrl/">Facebook</a> <a href="https://www.instagram.com/scarparorenzosrl/">Instagram</a> <a href="/privacy/">Privacy e cookie policy</a> <a href="/privacy/#preferenze">Preferenze cookie</a></p>
+<section class="fila elenco" id="comuni-coperti" aria-labelledby="t1">
+  <h2 class="solo-voce" id="t1">Tutti i comuni</h2>
+  <div class="campo notte l7">
+    <h3>Caldaie, climatizzatori ed&nbsp;elettrodomestici</h3><p class="quanti">63 comuni</p>
+    <h4>Provincia di Pavia</h4><ul><li>Alagna</li><li>Albonese</li><li>Bereguardo</li><li>Borgo San Siro</li><li>Breme</li><li>Candia Lomellina</li><li>Casorate Primo</li><li>Cassolnovo</li><li>Castello d’Agogna</li><li>Castelnovetto</li><li>Ceretto Lomellina</li><li>Cergnago</li><li>Cilavegna</li><li>Confienza</li><li>Cozzo</li><li>Dorno</li><li>Ferrera Erbognone</li><li>Frascarolo</li><li>Galliavola</li><li>Gambarana</li><li>Gambolò</li><li>Garlasco</li><li>Gravellona Lomellina</li><li>Gropello Cairoli</li><li>Langosco</li><li>Lomello</li><li>Mede</li><li>Mezzana Bigli</li><li>Mortara</li><li>Nicorvo</li><li>Olevano di Lomellina</li><li>Ottobiano</li><li>Palestro</li><li>Parona</li><li>Pieve Albignola</li><li>Pieve del Cairo</li><li>Robbio</li><li>Rosasco</li><li>San Giorgio di Lomellina</li><li>Sannazzaro de’ Burgondi</li><li>Sant’Angelo Lomellina</li><li>Sartirana Lomellina</li><li>Scaldasole</li><li>Semiana</li><li>Suardi</li><li>Torre Beretti e Castellaro</li><li>Tromello</li><li>Trovo</li><li>Valeggio</li><li>Valle Lomellina</li><li>Velezzo Lomellina</li><li>Vigevano</li><li>Villa Biscossi</li><li>Zeme</li><li>Zerbolò</li></ul>
+    <h4>Provincia di Milano</h4><ul><li>Abbiategrasso</li><li>Albairate</li><li>Besate</li><li>Cassinetta di Lugagnano</li><li>Morimondo</li><li>Motta Visconti</li><li>Ozzero</li><li>Robecco sul Naviglio</li></ul>
   </div>
-</footer>
-<nav class="barra" aria-label="Contatti rapidi"><a class="tasto" href="tel:+39038171400"><span>Chiamate <small>0381 71400</small></span></a><a class="tasto tasto--chiaro" href="https://wa.me/393208379401">WhatsApp</a></nav>
-<script src="/sito.js?v=14" defer></script>
-<script src="/statistiche.js?v=14" defer></script>
-<script src="/comuni.js?v=14" defer></script>
-<script src="/zone.js?v=14" defer></script>
+  <div class="campo cielo l5">
+    <h3>Solo caldaie</h3><p class="quanti">39 comuni</p>
+    <h4>Provincia di Milano</h4><ul><li>Arluno</li><li>Assago</li><li>Bareggio</li><li>Bernate Ticino</li><li>Binasco</li><li>Boffalora sopra Ticino</li><li>Bubbiano</li><li>Buccinasco</li><li>Calvignasco</li><li>Casorezzo</li><li>Cesano Boscone</li><li>Cisliano</li><li>Corbetta</li><li>Cornaredo</li><li>Corsico</li><li>Cuggiono</li><li>Cusago</li><li>Gaggiano</li><li>Gudo Visconti</li><li>Inveruno</li><li>Magenta</li><li>Marcallo con Casone</li><li>Mesero</li><li>Noviglio</li><li>Ossona</li><li>Pregnana Milanese</li><li>Robecchetto con Induno</li><li>Rosate</li><li>Santo Stefano Ticino</li><li>Sedriano</li><li>Settimo Milanese</li><li>Trezzano sul Naviglio</li><li>Turbigo</li><li>Vermezzo con Zelo</li><li>Vernate</li><li>Vittuone</li><li>Zibido San Giacomo</li></ul>
+    <h4>Provincia di Pavia</h4><ul><li>Trivolzio</li><li>Villanova d’Ardenghi</li></ul>
+    <p class="fonte">Elenco aggiornato al 29 dicembre 2026. Confini comunali: Istat, elaborazione openpolis.</p>
+  </div>
+</section>
+
+<section class="campo lilla resto" id="altro" aria-labelledby="t2">
+  <h2 id="t2">In negozio potete venire da qualsiasi comune</h2>
+  <div class="colonna">
+    <p>Per comprare un elettrodomestico non conta dove abitate. Siamo in Corso Genova&nbsp;112, a Vigevano.</p>
+    <a class="rimando" href="/elettrodomestici/">Elettrodomestici</a>
+    <a class="rimando" href="/contatti/">Contatti e orari</a>
+  </div>
+  <div class="colonna">
+    <p>Consegniamo e installiamo nelle zone coperte per gli&nbsp;elettrodomestici.</p>
+    <a class="rimando" href="/elettrodomestici/#consegna">Consegna e installazione</a>
+  </div>
+</section>
+</main>
+
+<footer class="piede"><div>
+  <p class="firma"><img src="/base/img/logo.png" width="360" height="335" loading="lazy" alt=""><span>Scarparo Renzo</span></p>
+  <nav aria-label="Tutte le pagine"><ul><li><a href="/caldaia/">Caldaie</a></li><li><a href="/manutenzione-caldaia/">Manutenzione caldaia</a></li><li><a href="/climatizzatori/">Climatizzatori</a></li><li><a href="/elettrodomestici/">Elettrodomestici</a></li><li><a href="/riparazione-elettrodomestici/">Riparazione elettrodomestici</a></li><li><a href="/zone-coperte/" aria-current="page">Zone coperte</a></li><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/storia/">La storia</a></li><li><a href="/contatti/">Contatti e orari</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/privacy/#preferenze">Preferenze cookie</a></li></ul></nav>
+  <div class="recapiti"><ul><li>Corso Genova 112<br>27029 Vigevano (PV)</li><li><a href="tel:+39038171400">0381&nbsp;71400</a></li><li><a href="https://wa.me/393208379401">WhatsApp 320&nbsp;837&nbsp;9401</a></li><li><a href="mailto:info@scarparorenzo.it">info@scarparorenzo.it</a></li></ul>
+    <ul class="social"><li><a href="https://www.facebook.com/ScarparoRenzosrl/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.7 21v-7.7h2.7l.5-3.300h-3.200V7.900c0-1 .4-1.700 1.800-1.700H17V3.200C16.600 3.100 15.700 3 14.700 3 12 3 10.300 4.600 10.300 7.500V10H7.500v3.300h2.800V21Z"/></svg></a></li><li><a href="https://www.instagram.com/scarparorenzosrl/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r="1.2" fill="currentColor" stroke="none"/></svg></a></li></ul></div>
+  <p class="legale">Scarparo Renzo Srl, partita IVA, codice fiscale e Registro imprese di Pavia 01972020182, REA <span class="unito">PV-235420</span>, capitale sociale 30.000&nbsp;euro interamente versato</p>
+</div></footer>
+<script src="/base/orari.js?v=5"></script>
+<script src="/base/base.js?v=5"></script>
+<script src="/statistiche.js?v=5"></script>
+<script src="/base/comuni.js?v=5"></script>
+<script src="/base/cerca.js?v=5"></script>
+<script src="/zone-coperte/pagina.js?v=5"></script>
 </body>
 </html>

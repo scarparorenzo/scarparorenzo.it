@@ -1,0 +1,122 @@
+/* Manutenzione della caldaia. Un solo momento animato: nella tavola dei controlli i fili raggiungono la caldaia e la fiamma si accende. */
+/* ---------- la caldaia della home (stessi strati, stesso display) */
+.fig{position:absolute;width:var(--l);right:var(--d);bottom:var(--b);container-type:inline-size;pointer-events:none;aspect-ratio:450/980}
+.fig img{position:absolute;display:block;max-width:none;height:auto}
+.base{left:-28.889%;top:-6.122%;width:173.333%}
+.tubo{position:absolute;left:0;right:0;top:-240cqw;height:340cqw;overflow:hidden}
+.canna{left:33.333%;width:42.222%;top:calc(240cqw - var(--su))} /* --su: quanto sporge lo scarico sopra la caldaia */
+.man{position:absolute;left:83%;top:68.450%;width:1.200%;height:.95%;border-radius:2px;background:#034b92;transform-origin:50% 226%;transform:rotate(30deg)}
+.disp{position:absolute;left:29.333%;top:65.102%;width:41.333%;height:7.551%}
+.disp .acc{position:absolute;inset:0;color:#fff;font-size:9.333cqw;font-weight:500;letter-spacing:-.02em;line-height:1}
+.fiamma{position:absolute;left:10%;top:27%;width:12.500%;transform-origin:50% 92%}
+.gradi{position:absolute;left:29%;top:0;bottom:0;margin:auto 0;height:1.300em;width:2em;overflow:hidden}
+.gradi div{transform:translateY(-97.143%)}
+.gradi i{display:block;height:1.300em;line-height:1.300em;font-style:normal;font-variant-numeric:tabular-nums}
+.tacche{position:absolute;left:75.500%;top:33%;width:11.800%;height:43%;display:flex;flex-direction:column-reverse;justify-content:space-between}
+.tacche i{height:15.500%;border-radius:1px;background:#8cc9ea}.tacche i:last-child{opacity:.28}
+
+/* ---------- apertura: ogni quanto, con le cifre grandi come il 1974 della home */
+.apertura>p{margin:14px 0 22px}
+.apertura{background:none;padding-bottom:0}
+.apertura::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--blu);border-radius:var(--r)}
+.quando{color:var(--ink);--fuoco:var(--ink);background:var(--lilla);border-radius:var(--r)}
+.quando h3{font-size:calc(28*var(--u));line-height:1.1}
+.tempo{display:block;width:fit-content;margin-top:4px;padding-bottom:.12em;font-size:calc(44*var(--u));font-weight:800;line-height:1;letter-spacing:-.045em;color:transparent;background:linear-gradient(150deg,#0b5aa8 10%,var(--blu) 50%,#032f60 95%);background-clip:text;-webkit-background-clip:text}
+.quando p{margin-top:12px}
+.quando>div+div{margin-top:24px;padding-top:24px;border-top:1px solid rgb(11 31 58/.16)}
+
+/* ---------- la tavola: ogni voce ha un filo che arriva al punto giusto.
+   --l larghezza della caldaia, --d da destra, --b dal basso; --n e --v: il punto, in parti della caldaia */
+.cosa{overflow:clip}
+.tavola{--hf:calc(var(--l)*2.17778)}
+.tavola .fig{--su:46cqw}
+.dentro-c{position:absolute;left:25%;top:15%;width:50%;filter:drop-shadow(0 3px 5px rgb(11 31 58/.25))}
+.lingua{transform-origin:50% 100%;transform-box:fill-box}
+.punti li{--px:calc(var(--d) + var(--l)*(1 - var(--n)));position:absolute;bottom:calc(var(--b) + var(--hf)*(1 - var(--v)));left:0;right:var(--px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.punti li::before{content:"";position:absolute;bottom:-1px;height:2px;background:var(--blu);left:0;right:0;transform-origin:0 50%}
+.punti li::after{content:"";position:absolute;bottom:-6px;width:12px;height:12px;border-radius:50%;background:var(--blu);box-shadow:0 0 0 4px var(--w);right:-6px}
+.punti span{display:block;padding-bottom:9px}
+.puli{--n:.14;--v:.09}.fiam{--n:.262;--v:.26}.sicu{--n:.14;--v:.48}.pres{--n:.29;--v:.69}.perd{--n:.115;--v:.89}.fumi{--n:.45;--v:-.1}
+.pronta .punti li::before{transform:scaleX(0)}.pronta .punti :is(span,li::after),.pronta .punti li::after,.pronta .punti span{opacity:0}
+.pronta .fiamma,.pronta .lingua{opacity:0}
+.parte .punti li{--q:calc(.2s + var(--i)*.22s)}
+.parte .punti span{animation:appare .4s var(--q) both}
+.parte .punti li::before{animation:filo .6s calc(var(--q) + .1s) both var(--molla)}
+.parte .punti li::after{animation:punto .35s calc(var(--q) + .55s) both var(--molla)}
+.parte .fiamma{animation:appare .5s 1.900s both}
+.parte .lingua{animation:lingua .7s 1.900s both var(--molla),brucia .8s 2.700s 8 alternate ease-in-out}
+.parte .l1{animation-delay:2s,2.900s}.parte .l2{animation-delay:2.100s,2.800s}
+@keyframes appare{from{opacity:0}}
+@keyframes filo{from{transform:scaleX(0)}}
+@keyframes punto{from{opacity:0;transform:scale(.3)}}
+@keyframes lingua{from{opacity:0;transform:scaleY(.2)}}
+@keyframes brucia{to{transform:scale(.94,1.100)}}
+.prova p{margin-top:12px;font-size:18px;line-height:1.4;max-width:24em}
+
+/* ---------- cosa tenere pronto */
+.pila{display:grid;gap:var(--g)}
+.pronto dl{margin-top:20px}
+.pronto dl>div{padding:16px 0;border-top:1px solid #d5deea}
+.pronto dt{font-weight:700;font-size:20px;line-height:1.25;letter-spacing:-.025em}
+.pronto dd{margin:4px 0 0;line-height:1.45}
+.manca{padding-top:18px;border-top:1px solid #d5deea;font-weight:600}
+.pila h2{font-size:calc(29*var(--u));line-height:1.1}
+.pila p{margin-top:12px}
+.pila .rimando{margin-top:12px}
+
+.fonti{padding:6px var(--p);font-size:16px;line-height:1.45;color:var(--tenue)}
+
+@media(max-width:899px){
+  .tavola{position:relative}
+  .quando{position:relative;margin:0 calc(-1*var(--p));padding:30px var(--p);box-shadow:0 0 0 var(--g) var(--bg)}
+  .apertura>.azioni{margin-bottom:calc(26px + var(--g))}
+  .quando.tacca::before,.quando.tacca::after{inset:auto auto calc(100% - var(--r)) -1px;width:calc(var(--r) + 1px);height:calc(2*var(--r) + var(--g));background:radial-gradient(circle at 100% 0,transparent calc(var(--r) - .5px),var(--bg) var(--r)) 0 0/100% calc(var(--r) + 1px) no-repeat,linear-gradient(var(--bg),var(--bg)) 0 100%/100% calc(var(--r) + var(--g)) no-repeat}
+  .quando.tacca::after{left:auto;right:-1px;scale:-1 1}
+}
+@media(max-width:599px){ /* tutte le voci a sinistra, la caldaia a destra */
+  .tavola{--l:calc(178*var(--u));--d:0px;--b:calc(20*var(--u));margin-top:6px;height:calc(490*var(--u))}
+  .punti li{font-size:calc(17*var(--u))}
+  .punti span{width:calc(148*var(--u))}
+}
+@media(min-width:600px){
+  .apertura>p{max-width:22em;margin:clamp(14px,1.700vw,24px) 0 clamp(24px,2.800vw,40px)}
+  .apertura>.azioni{grid-template-columns:1fr 1fr;max-width:640px}
+  .quando>div{display:grid;grid-template-columns:1.1fr 1fr;column-gap:clamp(22px,2.4vw,36px);align-items:center}
+  .quando>div+div{margin-top:clamp(26px,3vw,44px);padding-top:clamp(26px,3vw,44px)}
+  .quando h3{font-size:clamp(24px,2.2vw,32px)}.tempo{margin-top:6px;font-size:clamp(38px,3.9vw,58px)}
+  .quando p{margin:0;font-size:clamp(17px,1.25vw,18px)}
+
+  .cosa .tavola{--l:236px;--d:30%;--b:36px;height:640px}
+  .punti li{font-size:clamp(19px,1.900vw,27px)}
+  .punti span{max-width:11em}
+  .punti .d{right:0;left:calc(100% - var(--px))}
+  .punti .d{--n:.6}.punti .fumi{--n:.58}.punti .fiam{--n:.738}.punti .pres{--n:.71}.punti .perd{--n:.885}
+  .punti .d::before{transform-origin:100% 50%}.punti .d::after{right:auto;left:-6px}
+  .punti .d span{padding-left:calc(var(--l)*(1 - var(--n)) + 26px);max-width:none}
+
+  .pronto dl{margin-top:clamp(20px,2.400vw,34px)}
+  .pronto dl>div{display:grid;grid-template-columns:5fr 7fr;column-gap:24px;padding:clamp(16px,1.700vw,24px) 0;align-items:baseline}
+  .pronto dt{font-size:clamp(20px,1.600vw,24px)}.pronto dd{margin:0;font-size:clamp(17px,1.300vw,18px)}
+  .manca{font-size:clamp(17px,1.300vw,18px)}
+  .pila{grid-template-rows:1fr}
+  .prova p{font-size:clamp(18px,1.500vw,21px)}
+  .pila h2{font-size:clamp(26px,2.700vw,40px)}
+  .pila p{font-size:clamp(17px,1.300vw,18px)}
+  .pila .rimando{margin-top:clamp(14px,1.700vw,24px)}
+
+}
+@media(min-width:600px) and (max-width:899px){
+  .pronto>*{grid-column:1/-1}.pronto .pila{grid-template:none/1fr}
+}
+@media(min-width:900px){
+  .apertura{background:var(--blu);--largo:calc(7*var(--c) + 6*var(--g));min-height:clamp(600px,46vw,680px);padding-bottom:var(--p);display:flex;flex-direction:column}
+  .apertura::before{display:none}
+  .apertura h1{font-size:clamp(40px,4.700vw,68px);line-height:1.02}
+  .apertura>:not(.tacca){width:calc((100% + 2*var(--p) - 11*var(--g))/12*5 + 4*var(--g) - var(--p) - clamp(14px,2.200vw,32px))}
+  .apertura>.azioni{grid-template-columns:1fr;margin-top:auto}
+  .quando{width:var(--largo);height:calc(100% - 84px);padding:clamp(28px,3.400vw,50px) clamp(26px,3vw,44px);display:grid;align-content:center}
+  .quando::after{--l:radial-gradient(circle at 0 0,transparent 33.5px,var(--bg) 34px);background-size:35.5px 35.5px,var(--k) var(--k);background-position:100% calc(var(--r) - 34px),0 100%}
+  .cosa{--h:clamp(660px,56vw,820px);height:var(--h)}
+  .cosa .tavola{--l:calc(var(--h)*.352);--d:26%;--b:calc(var(--h)*.05);position:absolute;inset:0 var(--p);height:auto}
+}
+:is(section,.quando)[id]{scroll-margin-top:var(--m)}

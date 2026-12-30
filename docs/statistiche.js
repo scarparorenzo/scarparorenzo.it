@@ -79,7 +79,7 @@ var CODICE = '411d452e-05e4-45c4-ba76-628eddd16f23';
   r.innerHTML = '<button class="consenso__chiudi" type="button" data-scelta="no" aria-label="Chiudi e rifiuta">×</button>' +
     '<h2>Cookie e privacy</h2>' +
     '<p>Usiamo tecnologie simili ai cookie per ricordare la vostra scelta e, se accettate, per le statistiche sulle visite con un servizio di terze parti. Chiudendo con la X rifiutate. <a href="/privacy/#t-cookie">Cookie policy</a></p>' +
-    '<div><button class="tasto tasto--chiaro" type="button" data-scelta="no">Rifiuta</button><button class="tasto tasto--chiaro" type="button" data-scelta="si">Accetta</button></div>';
+    '<div><button class="tasto" type="button" data-scelta="no">Rifiuta</button><button class="tasto" type="button" data-scelta="si">Accetta</button></div>';
   r.addEventListener('click', function (e) {
     var t = e.target.closest('[data-scelta]');
     if (!t) return;

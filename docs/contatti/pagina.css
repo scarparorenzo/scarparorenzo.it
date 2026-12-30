@@ -1,0 +1,81 @@
+/* Contatti: orari, modulo che prepara il messaggio WhatsApp, dove siamo. Componenti comuni in ../base/stile.css */
+/* ---------- apertura: testo nel blu e quadro incastrato in basso a destra; sotto i 900 px uno sotto l'altro */
+.apertura{display:grid;gap:var(--g);padding:0;background:none}
+.apertura .testo{min-width:0;background:var(--blu);border-radius:var(--r);padding:96px var(--p) 28px}
+.quadro{border-radius:var(--r);color:var(--ink);--fuoco:var(--ink)}
+@media(max-width:899px){.apertura .tacca{position:relative;box-shadow:none}.apertura .tacca::before,.apertura .tacca::after{display:none}}
+@media(min-width:600px){.apertura .testo{padding:clamp(108px,10vw,146px) var(--p) var(--p);border-top-right-radius:34px}}
+@media(min-width:900px){
+  .apertura{background:var(--blu);gap:0;grid-template-columns:minmax(0,1fr) calc(7*var(--c) + 6*var(--g))}
+  .apertura .testo{background:none;padding-right:calc(var(--g) + clamp(22px,2.400vw,36px))}
+  .apertura .tacca{position:relative;margin-top:84px}
+  .apertura .tacca::after{--l:radial-gradient(circle at 0 0,transparent 33.5px,var(--bg) 34px);background-size:35.5px 35.5px,var(--k) var(--k);background-position:100% calc(var(--r) - 34px),0 100%}
+}
+.quadro{background:var(--w);padding:14px}
+.freddo{margin-top:14px}
+.apertura .azioni{margin-top:22px}
+
+/* ---------- messaggio WhatsApp */
+.scrivi{background:none;padding:0;display:grid;gap:var(--g)}
+.domande{min-width:0;background:var(--lilla);border-radius:var(--r);padding:32px var(--p) 28px}
+.scrivi form{margin-top:22px}
+.scelte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:599px){.scelte label:nth-child(2){order:3;grid-column:1/-1}.scelte label:nth-child(2) span{grid-template-rows:66px auto}}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.scelte span{height:100%;display:grid;grid-template-rows:104px auto;justify-items:center;align-items:center;gap:8px;padding:12px 4px 12px;border-radius:20px;background:#e6ebf6;font-weight:700;font-size:min(17px,4.350vw);letter-spacing:-.03em;text-align:center;box-shadow:inset 0 0 0 2px var(--bordo);transition:background-color .25s,color .25s}
+.scelte span{overflow:hidden}
+.scelte img{min-height:0;width:auto;height:auto;max-width:82%;max-height:100%;filter:drop-shadow(0 6px 8px rgb(11 31 58/.2));transition:transform .4s var(--molla)}
+.scelte :not(:checked):hover+span{background:var(--w)}
+.scelte :checked+span{background:var(--blu);color:var(--w);box-shadow:none}
+.scelte :checked+span img{transform:scale(1.07)}
+.scelte :focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.senza-js{margin-top:16px}
+.chat{position:relative;display:flex;flex-direction:column;border-radius:var(--r);padding:26px var(--p);background:var(--notte);color:var(--w);--fuoco:var(--w)}
+.chi{display:flex;align-items:center;gap:14px;font-size:16px;line-height:1.35}
+.chi b{display:block;font-size:19px;letter-spacing:-.02em}
+.chi img{box-sizing:content-box;width:36px;height:auto;padding:9px 8px;border-radius:50%;background:var(--w)}
+.fumetto{align-self:flex-end;width:min(100%,430px);margin-top:22px;padding:16px 18px;border-radius:24px 24px 6px 24px;background:var(--azz);color:var(--ink);font-size:18px;line-height:1.45;overflow-wrap:anywhere}
+.fumetto p{white-space:pre-line}.fumetto p+p{margin-top:4px}
+.fumetto .vuota{color:#4a6076}
+.entra{animation:entra .45s var(--molla)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.invio{margin-top:22px}
+.invio .tasto{--t:var(--w);width:100%;border:0;font-family:inherit;cursor:pointer;justify-content:center}
+.chat .invio .tasto{color:var(--blu)}
+.chat .invio .tasto:hover{background:var(--azz);color:var(--blu)}
+.invio a.tasto{justify-content:space-between}
+.invio p{margin-top:14px;font-size:16px;line-height:1.45}
+
+/* ---------- dove siamo */
+.dove-siamo{display:grid;gap:var(--g);grid-template-columns:minmax(0,1fr)}
+.luogo{padding-bottom:22px}
+.via{margin-top:14px;font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.via+p{margin-top:8px}
+.vai{margin-top:12px;display:grid;justify-items:start;gap:4px}
+.dove-siamo .foto{position:relative;height:66vw}
+@media(max-width:899px){.chat.tacca{box-shadow:none}.chat.tacca::before,.chat.tacca::after{display:none}}
+@media(min-width:600px){
+  .quadro{padding:clamp(20px,2.400vw,34px) clamp(20px,2.600vw,38px)}
+  .domande{padding:var(--p)}
+  .scrivi form{margin-top:clamp(24px,2.6vw,38px)}
+  .scelte{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.scelte span{grid-template-rows:clamp(110px,10vw,150px) auto;font-size:clamp(16px,1.300vw,19px);padding:18px 8px;border-radius:26px}
+  .chat{padding:var(--p)}
+  .dove-siamo{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .luogo{display:flex;flex-direction:column;padding-bottom:clamp(20px,2.800vw,40px)}
+  .luogo h2{font-size:clamp(32px,4.700vw,68px)}
+  .via{margin-top:clamp(16px,2vw,28px);font-size:clamp(20px,2vw,29px)}
+  .via+p{font-size:clamp(17px,1.400vw,20px)}
+  .vai{margin-top:auto;padding-top:28px}
+  .dove-siamo .foto{height:clamp(360px,42vw,640px)}
+}
+@media(min-width:900px){
+  .apertura .testo{display:flex;flex-direction:column}
+  .apertura .freddo{max-width:19em;margin-top:clamp(18px,2vw,28px)}
+  .apertura .azioni{margin-top:auto;padding-top:28px}
+  .scrivi{background:var(--lilla);gap:0;grid-template-columns:minmax(0,1fr) calc(5*var(--c) + 4*var(--g))}
+  .domande{background:none}
+  .chat{margin-top:calc(var(--p) + var(--t2)*1.060 + clamp(28px,3vw,44px))}
+  .fumetto{width:100%;padding:22px 24px;font-size:clamp(18px,1.450vw,21px);line-height:1.5}
+  .invio{margin-top:auto;padding-top:32px}
+}
